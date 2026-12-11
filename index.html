@@ -16,26 +16,28 @@
        아래 :root 값만 조절해도 사이트 전체의 색감과 호흡을 부드럽게 바꿀 수 있습니다.
        ========================================================================== */
     :root {
-      /* 웜 다크 차콜 배경 & 무광 카드 표면 */
-      --bg-base: #121315;
-      --card-surface: #1B1C20;
-      --card-surface-hover: #212227;
-      --card-surface-soft: #24262C;
-      --card-edge: rgba(234, 232, 227, 0.055);
-      --card-edge-hover: rgba(234, 232, 227, 0.11);
-      --nav-surface: rgba(27, 28, 32, 0.92);
+      /* 깊이감 있는 웜 스톤 차콜 배경 & 반투명 스모크드 글래스(Frosted Glass) 질감 */
+      --bg-base: #121213;
+      --card-surface: rgba(34, 35, 38, 0.62);
+      --card-surface-hover: rgba(42, 43, 47, 0.72);
+      --card-surface-soft: rgba(255, 255, 255, 0.055);
+      --card-edge: rgba(255, 255, 255, 0.095);
+      --card-edge-hover: rgba(255, 255, 255, 0.16);
+      --glass-rim-top: rgba(255, 255, 255, 0.14);
+      --glass-rim-bottom: rgba(0, 0, 0, 0.44);
+      --nav-surface: rgba(28, 29, 32, 0.68);
 
-      /* 눈이 편안한 오프화이트 & 따뜻한 회색 텍스트 */
-      --text-primary: #EAE8E3;
-      --text-secondary: #9C9A95;
-      --text-muted: #6F6D69;
+      /* 눈이 편안한 따뜻한 오프화이트 & 차분한 스톤 그레이 */
+      --text-primary: #ECE8E0;
+      --text-secondary: #A19E97;
+      --text-muted: #75726C;
 
-      /* 절제된 단일 포인트 컬러 (차분한 슬레이트 블루 / 뮤트 세이지 #9DB5A8 로도 변경 가능) */
-      --accent: #8EA4C8;
-      --accent-hover: #9EB3D4;
-      --accent-soft: rgba(142, 164, 200, 0.12);
-      --accent-soft-strong: rgba(142, 164, 200, 0.22);
-      --accent-ink: #121315;
+      /* 인공적이지 않은 차분한 뮤트 슬레이트 포인트 (뮤트 세이지 #9DB5A8 도 잘 어울림) */
+      --accent: #95A7C2;
+      --accent-hover: #A5B5CE;
+      --accent-soft: rgba(149, 167, 194, 0.12);
+      --accent-soft-strong: rgba(149, 167, 194, 0.2);
+      --accent-ink: #161615;
 
       /* 상태용 보조 톤 */
       --sage: #9DB5A8;
@@ -43,10 +45,19 @@
       --danger: #D18B8B;
       --danger-soft: rgba(209, 139, 139, 0.14);
 
-      /* 은은한 영역 구분 그림자 */
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.24);
-      --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.32);
-      --shadow-floating: 0 14px 36px rgba(0, 0, 0, 0.42);
+      /* 다층 입체 그림자 & 유리 두께감 베벨 */
+      --shadow-card: 0 22px 46px -14px rgba(0, 0, 0, 0.54),
+                     0 6px 16px -4px rgba(0, 0, 0, 0.34),
+                     inset 0 1px 0 var(--glass-rim-top),
+                     inset 0 -1px 0 var(--glass-rim-bottom);
+      --shadow-card-hover: 0 28px 56px -14px rgba(0, 0, 0, 0.62),
+                           0 10px 22px -6px rgba(0, 0, 0, 0.38),
+                           inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                           inset 0 -1px 0 rgba(0, 0, 0, 0.48);
+      --shadow-floating: 0 18px 42px -8px rgba(0, 0, 0, 0.56),
+                         0 4px 12px rgba(0, 0, 0, 0.34),
+                         inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                         inset 0 -1px 0 rgba(0, 0, 0, 0.42);
 
       /* 둥글기 (부드러운 Squircle & Pill) */
       --radius-card: 30px;
@@ -86,6 +97,11 @@
       position: relative;
       min-height: 100vh;
       background-color: var(--bg-base);
+      background-image:
+        radial-gradient(62% 46% at 14% 6%, rgba(154, 174, 206, 0.11) 0%, transparent 66%),
+        radial-gradient(54% 44% at 88% 22%, rgba(226, 214, 196, 0.075) 0%, transparent 64%),
+        radial-gradient(58% 48% at 52% 92%, rgba(132, 152, 184, 0.07) 0%, transparent 68%);
+      background-attachment: fixed;
       color: var(--text-primary);
       line-height: 1.65;
       word-break: keep-all;
@@ -110,11 +126,15 @@
       color: inherit;
     }
 
+    button, a {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     button {
       background: none;
       border: none;
       cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
     }
 
     :focus-visible {
@@ -156,27 +176,31 @@
       gap: 4px;
       padding: 6px;
       border-radius: var(--radius-pill);
-      background: var(--nav-surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-edge);
+      background: linear-gradient(180deg, rgba(40, 41, 45, 0.74) 0%, rgba(24, 25, 28, 0.78) 100%);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: var(--shadow-floating);
       max-width: calc(100vw - 24px);
     }
 
+    /* 부드럽게 미끄러지는 입체 글래스 렌즈 인디케이터 */
     .nav-indicator {
       position: absolute;
       top: 6px;
       left: 0;
       height: calc(100% - 12px);
       border-radius: var(--radius-pill);
-      background: rgba(142, 164, 200, 0.24);
-      box-shadow: inset 0 0 0 1px rgba(142, 164, 200, 0.34);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.075) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.24),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.24);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      transition: transform 0.45s var(--ease-soft),
-                  width 0.45s var(--ease-soft),
+      transition: transform 0.46s var(--ease-soft),
+                  width 0.46s var(--ease-soft),
                   opacity 0.25s ease;
       will-change: transform, width;
     }
@@ -262,12 +286,16 @@
       padding: 0 28px;
       display: flex;
       flex-direction: column;
-      gap: 60px;
+      gap: 48px;
     }
 
     .section-block {
       scroll-margin-top: 104px;
       width: 100%;
+    }
+
+    .section-block + .section-block {
+      padding-top: 20px;
     }
 
     .section-head {
@@ -298,16 +326,23 @@
     }
 
     /* ==========================================================================
-       차분한 무광(Matte) 벤토 카드 공통 스타일
+       부드러운 입체 글래스(Smoked Glass) 벤토 카드 공통 스타일
        ========================================================================== */
     .bento-card {
       position: relative;
-      background-color: var(--card-surface);
+      background: linear-gradient(
+        155deg,
+        rgba(46, 47, 51, 0.6) 0%,
+        rgba(28, 29, 32, 0.72) 56%,
+        rgba(22, 23, 25, 0.8) 100%
+      );
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
       border: 1px solid var(--card-edge);
       border-radius: var(--radius-card);
       padding: var(--card-padding);
       box-shadow: var(--shadow-card);
-      transition: background-color var(--duration-soft) var(--ease-soft),
+      transition: background var(--duration-soft) var(--ease-soft),
                   border-color var(--duration-soft) var(--ease-soft),
                   transform var(--duration-soft) var(--ease-soft),
                   box-shadow var(--duration-soft) var(--ease-soft);
@@ -315,10 +350,15 @@
 
     @media (hover: hover) and (pointer: fine) {
       .bento-card:hover {
-        background-color: var(--card-surface-hover);
+        background: linear-gradient(
+          155deg,
+          rgba(54, 55, 60, 0.68) 0%,
+          rgba(33, 34, 38, 0.78) 56%,
+          rgba(25, 26, 29, 0.84) 100%
+        );
         border-color: var(--card-edge-hover);
         box-shadow: var(--shadow-card-hover);
-        transform: translateY(-3px);
+        transform: translateY(-4px);
       }
     }
 
@@ -473,25 +513,47 @@
       transform: scale(0.97);
     }
 
+    /* 은은한 입체감이 살아있는 프로스티드 글래스 버튼 */
     .btn-pill--primary {
-      background-color: var(--accent);
-      color: var(--accent-ink);
+      background: linear-gradient(180deg, rgba(244, 240, 232, 0.96) 0%, rgba(224, 219, 209, 0.9) 100%);
+      color: #161615;
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45),
+                  0 2px 6px rgba(0, 0, 0, 0.24),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.78),
+                  inset 0 -1.5px 0 rgba(0, 0, 0, 0.14);
     }
 
     .btn-pill--primary:hover {
-      background-color: var(--accent-hover);
+      background: linear-gradient(180deg, rgba(250, 247, 241, 0.98) 0%, rgba(232, 227, 218, 0.94) 100%);
+      box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.52),
+                  0 4px 10px rgba(0, 0, 0, 0.28),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.88),
+                  inset 0 -1.5px 0 rgba(0, 0, 0, 0.14);
       transform: translateY(-2px);
     }
 
+    .btn-pill--primary:active {
+      transform: scale(0.97);
+    }
+
     .btn-pill--subtle {
-      background-color: var(--card-surface-soft);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.035) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--text-primary);
-      border: 1px solid var(--card-edge);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.36),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.14),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.32);
     }
 
     .btn-pill--subtle:hover {
-      background-color: #2B2D35;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.055) 100%);
       border-color: var(--card-edge-hover);
+      box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.42),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.34);
       transform: translateY(-2px);
     }
 
@@ -566,13 +628,18 @@
       gap: 12px;
       padding: 10px 12px;
       border-radius: 16px;
-      background-color: rgba(255, 255, 255, 0.022);
-      transition: background-color var(--duration-soft) var(--ease-soft),
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.28),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background var(--duration-soft) var(--ease-soft),
+                  border-color var(--duration-soft) var(--ease-soft),
                   transform var(--duration-soft) var(--ease-soft);
     }
 
     .identity-row:hover {
-      background-color: rgba(255, 255, 255, 0.05);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);
+      border-color: rgba(255, 255, 255, 0.12);
       transform: translateX(4px);
     }
 
@@ -635,18 +702,23 @@
       align-items: center;
       padding: 8px 15px;
       border-radius: var(--radius-pill);
-      background-color: var(--card-surface-soft);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 10px -3px rgba(0, 0, 0, 0.28),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.11);
       font-size: 0.83rem;
       font-weight: 500;
       color: var(--text-secondary);
       letter-spacing: -0.01em;
-      transition: background-color var(--duration-soft) var(--ease-soft),
+      transition: background var(--duration-soft) var(--ease-soft),
+                  border-color var(--duration-soft) var(--ease-soft),
                   color var(--duration-soft) var(--ease-soft),
                   transform 0.35s var(--ease-soft);
     }
 
     .skill-pill:hover {
-      background-color: #2C2E36;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border-color: rgba(255, 255, 255, 0.16);
       color: var(--text-primary);
       transform: translateY(-2px);
     }
@@ -670,8 +742,13 @@
       align-items: center;
       padding: 5px;
       border-radius: var(--radius-pill);
-      background-color: var(--card-surface);
-      border: 1px solid var(--card-edge);
+      background: rgba(22, 23, 26, 0.72);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45),
+                  inset 0 2px 6px rgba(0, 0, 0, 0.36),
+                  inset 0 -1px 0 rgba(255, 255, 255, 0.07);
     }
 
     .filter-indicator {
@@ -680,12 +757,16 @@
       left: 0;
       height: calc(100% - 10px);
       border-radius: var(--radius-pill);
-      background-color: var(--accent);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.075) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.22);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
-      transition: transform 0.48s var(--ease-soft),
-                  width 0.48s var(--ease-soft),
+      transition: transform 0.46s var(--ease-soft),
+                  width 0.46s var(--ease-soft),
                   opacity 0.25s ease;
       will-change: transform, width;
     }
@@ -724,7 +805,7 @@
     }
 
     .filter-chip.is-active {
-      color: var(--accent-ink);
+      color: #F6F5F1;
       font-weight: 600;
     }
 
@@ -935,7 +1016,9 @@
     .tag-chip {
       padding: 5px 12px;
       border-radius: var(--radius-pill);
-      background-color: var(--card-surface-soft);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
       font-size: 0.76rem;
       font-weight: 500;
       color: var(--text-secondary);
@@ -947,7 +1030,10 @@
       border-radius: 50%;
       display: grid;
       place-items: center;
-      background-color: var(--card-surface-soft);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 10px -2px rgba(0, 0, 0, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.14);
       color: var(--text-secondary);
       flex-shrink: 0;
       transition: background-color var(--duration-soft) var(--ease-soft),
@@ -1100,6 +1186,9 @@
     /* ==========================================================================
        공통 모달 (PC/태블릿) & 바텀 시트 (모바일)
        ========================================================================== */
+    #reportModal { z-index: 105; }
+    #pinModal { z-index: 110; }
+
     .detail-backdrop {
       position: fixed;
       inset: 0;
@@ -1131,10 +1220,14 @@
       max-height: min(88vh, 820px);
       display: flex;
       flex-direction: column;
-      background-color: #1B1C20;
-      border: 1px solid var(--card-edge);
+      background: linear-gradient(160deg, rgba(40, 41, 46, 0.86) 0%, rgba(23, 24, 27, 0.92) 100%);
+      backdrop-filter: blur(28px) saturate(145%);
+      -webkit-backdrop-filter: blur(28px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 30px;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58);
+      box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.72),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.45);
       overflow: hidden;
       transform: translateY(26px) scale(0.955);
       opacity: 0;
@@ -1602,8 +1695,10 @@
       gap: 10px;
       padding: 12px 20px;
       border-radius: var(--radius-pill);
-      background-color: #24262C;
-      border: 1px solid var(--card-edge-hover);
+      background: linear-gradient(180deg, rgba(44, 46, 52, 0.86) 0%, rgba(28, 29, 34, 0.9) 100%);
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: var(--shadow-floating);
       color: var(--text-primary);
       font-size: 0.88rem;
@@ -1683,7 +1778,11 @@
 
       .page-shell {
         padding: 0 18px;
-        gap: 44px;
+        gap: 34px;
+      }
+
+      .section-block + .section-block {
+        padding-top: 32px;
       }
 
       .section-block {
@@ -1738,7 +1837,10 @@
       }
 
       .filter-chip.is-active {
-        background-color: var(--accent);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.07) 100%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
 
       /* 모바일 하단 고정 도크 (밑이 뜨거나 글자가 비치지 않도록 하단 밀착) */
@@ -1757,8 +1859,12 @@
         padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
         gap: 4px;
         justify-content: space-between;
-        background: rgba(24, 25, 29, 0.97);
-        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.42);
+        background: linear-gradient(180deg, rgba(32, 33, 38, 0.88) 0%, rgba(20, 21, 24, 0.95) 100%);
+        backdrop-filter: blur(24px) saturate(150%);
+        -webkit-backdrop-filter: blur(24px) saturate(150%);
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.48),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.14);
       }
 
       .nav-indicator {
@@ -2070,62 +2176,8 @@
 
       <!-- [수정 구역: 활동 이력 타임라인 목록] -->
       <div class="bento-card timeline-card reveal-item">
-        <ol class="timeline-list" id="timelineList">
-          <li class="timeline-item is-active">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.11 — 12</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">AI 데이터센터 저전력화(PIM &amp; 액침 냉각) 탐구 발표</h3>
-                <p class="timeline-desc">교내 심화 탐구</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.09 — 12</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">교내 과학 프로그램 '사이언스플러스(Science Plus)' 물리팀</h3>
-                <p class="timeline-desc">무선 전력 전송 회로 제작 및 저항 측정 실험</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.09</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">컴퓨터활용능력 2급 필기 합격</h3>
-                <p class="timeline-desc">대한상공회의소</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.08</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">서울대학교 생명과학 현미경 실습 프로그램 수료</h3>
-                <p class="timeline-desc">양파 뿌리·검정말·해캄·혈액 세포 슬라이드 직접 제작 및 관찰</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.08</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">커뮤니티 프론트엔드 웹 포털 제작 및 GitHub Pages 배포</h3>
-                <p class="timeline-desc">HTML·CSS·JavaScript 기반 반응형 포털 구축 및 운영</p>
-              </div>
-            </div>
-          </li>
-        </ol>
+        <!-- [수정 구역 5: 아래 스크립트의 TIMELINE_DATA 배열에서 자동 생성됩니다] -->
+        <ol class="timeline-list" id="timelineList"></ol>
       </div>
     </section>
 
@@ -2238,7 +2290,7 @@
 
           <!-- 관리자 모드에서 바로 파일을 이 활동에 첨부하는 폼 -->
           <form id="inlineUploadForm" class="inline-uploader" novalidate>
-            <div class="upload-dropzone" id="uploadDropzone">
+            <label class="upload-dropzone" id="uploadDropzone" for="reportFileInput">
               <input
                 type="file"
                 id="reportFileInput"
@@ -2248,7 +2300,7 @@
               <p class="upload-title">보고서 파일을 끌어다 놓거나 눌러서 선택하세요</p>
               <p class="upload-sub">PDF, HWP, DOCX, PPTX, TXT, MD, 이미지 (최대 10MB)</p>
               <span id="selectedFilePill" class="selected-file-pill"></span>
-            </div>
+            </label>
 
             <div class="form-field">
               <label class="form-label" for="reportTitleInput">파일 표시 제목</label>
@@ -2349,12 +2401,18 @@
 
   <script>
     /* ========================================================================
-       [수정 구역: 본인 전용 편집 비밀번호]
+       [수정 구역 1: 내 기본 설정 — 처음 배포할 때 여기 4줄만 바꾸면 됩니다!]
        ======================================================================== */
-    const OWNER_PASSCODE = "2029";
+    const SITE_CONFIG = {
+      ownerPasscode: "2029",             // ① 나만 편집 비밀번호 (원하는 숫자/문자로 변경)
+      email: "your.email@example.com",   // ② '이메일 복사' 버튼 클릭 시 복사될 내 이메일
+      githubUrl: "#",                    // ③ GitHub 주소 (예: "https://github.com/내아이디")
+      socialUrl: "#"                     // ④ 기록 / X 주소 (예: "https://x.com/내아이디")
+    };
+    const OWNER_PASSCODE = SITE_CONFIG.ownerPasscode;
 
     /* ========================================================================
-       [수정 구역: 스킬 & 관심사 태그 목록]
+       [수정 구역 2: 다루고 관심 두는 것들 (스킬·관심사 태그)]
        ======================================================================== */
     const skills = [
       "Low-Power Architecture",
@@ -2372,8 +2430,8 @@
     ];
 
     /* ========================================================================
-       [수정 구역: 프로젝트 & 탐구 데이터 배열]
-       category 값: "Research" | "Hardware" | "Web"
+       [수정 구역 3: 프로젝트 & 탐구 목록]
+       category 값: "Research" (반도체·탐구) | "Hardware" (물리·실험) | "Web" (웹·개발)
        ======================================================================== */
     const projects = [
       {
@@ -2445,6 +2503,38 @@
           execution: "젊은 인구와 산업 인프라가 밀집한 동탄신도시와 농업·지역 자원이 풍부한 의성군의 특성을 비교해 상호 보완적 교류(MOU) 방안을 제안했습니다.",
           insight: "공학적 시야에 사회적·지속가능성 관점을 더해, 기술과 정책이 공동체 문제를 어떻게 풀 수 있을지 고민해 보는 계기가 되었습니다."
         }
+      }
+    ];
+
+    /* ========================================================================
+       [수정 구역 4: 2026년 활동 이력 (타임라인)]
+       새 활동을 추가할 때 맨 위에 { date, title, desc } 한 줄만 넣으면 됩니다.
+       ======================================================================== */
+    const timelineData = [
+      {
+        date: "2026.11 — 12",
+        title: "AI 데이터센터 저전력화(PIM & 액침 냉각) 탐구 발표",
+        desc: "교내 심화 탐구"
+      },
+      {
+        date: "2026.09 — 12",
+        title: "교내 과학 프로그램 '사이언스플러스(Science Plus)' 물리팀",
+        desc: "무선 전력 전송 회로 제작 및 저항 측정 실험"
+      },
+      {
+        date: "2026.09",
+        title: "컴퓨터활용능력 2급 필기 합격",
+        desc: "대한상공회의소"
+      },
+      {
+        date: "2026.08",
+        title: "서울대학교 생명과학 현미경 실습 프로그램 수료",
+        desc: "양파 뿌리·검정말·해캄·혈액 세포 슬라이드 직접 제작 및 관찰"
+      },
+      {
+        date: "2026.08",
+        title: "커뮤니티 프론트엔드 웹 포털 제작 및 GitHub Pages 배포",
+        desc: "HTML·CSS·JavaScript 기반 반응형 포털 구축 및 운영"
       }
     ];
 
@@ -2848,6 +2938,9 @@
         updateOwnerUI();
         if (openUploaderAfterPin && projectModal.classList.contains("is-open")) {
           inlineUploadForm.classList.add("is-open");
+          setTimeout(() => {
+            inlineUploadForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 80);
         }
         openUploaderAfterPin = false;
         showToast("관리자 모드가 열렸습니다");
@@ -2968,7 +3061,13 @@
         openPinPrompt(true);
         return;
       }
-      inlineUploadForm.classList.toggle("is-open");
+      const willOpen = !inlineUploadForm.classList.contains("is-open");
+      inlineUploadForm.classList.toggle("is-open", willOpen);
+      if (willOpen) {
+        setTimeout(() => {
+          inlineUploadForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 60);
+      }
     });
 
     function resetInlineUploadForm() {
@@ -3130,3137 +3229,387 @@
       }
 
       toggleReportVisBtn.style.display = isOwnerUnlocked ? "inline-flex" : "none";
-      toggleReportVisBtn.textCont```html
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- [수정 구역: 브라우저 탭 제목 및 메타 설명] -->
-  <title>박예준 — 반도체와 회로, 웹의 기록</title>
-  <meta name="description" content="저전력 반도체 아키텍처와 하드웨어 실험, 웹 작업과 보고서를 차분히 기록하는 박예준의 포트폴리오" />
+      toggleReportVisBtn.textContent = item.visibility === "private" ? "공개로 전환" : "나만 보기로 전환";
+      deleteReportBtn.style.display = isOwnerUnlocked ? "inline-flex" : "none";
 
-  <!-- SUIT(수트체) 웹폰트 CDN: 부드럽고 동글동글한 무드 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" />
-
-  <style>
-    /* ==========================================================================
-       [수정 구역: 컬러 시스템 · 모서리 둥글기 · 여백 · 모션 변수]
-       아래 :root 값만 조절해도 사이트 전체의 색감과 호흡을 부드럽게 바꿀 수 있습니다.
-       ========================================================================== */
-    :root {
-      /* 웜 다크 차콜 배경 & 무광 카드 표면 */
-      --bg-base: #121315;
-      --card-surface: #1B1C20;
-      --card-surface-hover: #212227;
-      --card-surface-soft: #24262C;
-      --card-edge: rgba(234, 232, 227, 0.055);
-      --card-edge-hover: rgba(234, 232, 227, 0.11);
-      --nav-surface: rgba(27, 28, 32, 0.92);
-
-      /* 눈이 편안한 오프화이트 & 따뜻한 회색 텍스트 */
-      --text-primary: #EAE8E3;
-      --text-secondary: #9C9A95;
-      --text-muted: #6F6D69;
-
-      /* 절제된 단일 포인트 컬러 (차분한 슬레이트 블루 / 뮤트 세이지 #9DB5A8 로도 변경 가능) */
-      --accent: #8EA4C8;
-      --accent-hover: #9EB3D4;
-      --accent-soft: rgba(142, 164, 200, 0.12);
-      --accent-soft-strong: rgba(142, 164, 200, 0.22);
-      --accent-ink: #121315;
-
-      /* 상태용 보조 톤 */
-      --sage: #9DB5A8;
-      --sage-soft: rgba(157, 181, 168, 0.14);
-      --danger: #D18B8B;
-      --danger-soft: rgba(209, 139, 139, 0.14);
-
-      /* 은은한 영역 구분 그림자 */
-      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.24);
-      --shadow-card-hover: 0 14px 36px rgba(0, 0, 0, 0.32);
-      --shadow-floating: 0 14px 36px rgba(0, 0, 0, 0.42);
-
-      /* 둥글기 (부드러운 Squircle & Pill) */
-      --radius-card: 30px;
-      --radius-card-mobile: 26px;
-      --radius-inner: 20px;
-      --radius-pill: 9999px;
-
-      /* 여유로운 레이아웃 간격 & 실키한 모션 커브 */
-      --max-width: 1180px;
-      --grid-gap: 22px;
-      --card-padding: 34px;
-      --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-      --duration-soft: 0.48s;
+      reportSheet.style.transform = "";
+      openOverlay(reportModal);
+      closeReportModalBtn.focus();
     }
 
-    /* ==========================================================================
-       기본 리셋 & 가로 스크롤 완벽 차단
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      font-family: "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
-      width: 100%;
-    }
-
-    body {
-      position: relative;
-      min-height: 100vh;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      line-height: 1.65;
-      word-break: keep-all;
-      overflow-wrap: break-word;
-      overflow-x: clip;
-      width: 100%;
-      padding-top: 104px;
-      padding-bottom: 84px;
-    }
-
-    body.modal-open {
-      overflow: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select, textarea {
-      font: inherit;
-      color: inherit;
-    }
-
-    button {
-      background: none;
-      border: none;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    /* ==========================================================================
-       상단 초슬림 스크롤 진행 바 & 플로팅 알약 내비게이션
-       ========================================================================== */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      z-index: 80;
-      pointer-events: none;
-      background: transparent;
-    }
-
-    .scroll-progress-bar {
-      height: 100%;
-      width: 100%;
-      transform-origin: left center;
-      transform: scaleX(0);
-      background: linear-gradient(90deg, rgba(142, 164, 200, 0.55), var(--accent));
-      transition: transform 0.14s linear;
-    }
-
-    .floating-nav {
-      position: fixed;
-      top: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: var(--radius-pill);
-      background: var(--nav-surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--card-edge);
-      box-shadow: var(--shadow-floating);
-      max-width: calc(100vw - 24px);
-    }
-
-    .nav-indicator {
-      position: absolute;
-      top: 6px;
-      left: 0;
-      height: calc(100% - 12px);
-      border-radius: var(--radius-pill);
-      background: rgba(142, 164, 200, 0.24);
-      box-shadow: inset 0 0 0 1px rgba(142, 164, 200, 0.34);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      transition: transform 0.45s var(--ease-soft),
-                  width 0.45s var(--ease-soft),
-                  opacity 0.25s ease;
-      will-change: transform, width;
-    }
-
-    .nav-brand {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      white-space: nowrap;
-      transition: background var(--duration-soft) var(--ease-soft);
-    }
-
-    .nav-brand:hover {
-      background: rgba(234, 232, 227, 0.05);
-    }
-
-    .nav-divider {
-      width: 1px;
-      height: 16px;
-      background: rgba(234, 232, 227, 0.1);
-      margin: 0 2px;
-    }
-
-    .nav-link {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 36px;
-      padding: 8px 15px;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      transition: color var(--duration-soft) var(--ease-soft),
-                  transform 0.3s var(--ease-soft);
-    }
-
-    .nav-link svg {
-      width: 16px;
-      height: 16px;
-      display: none;
-      transition: transform 0.35s var(--ease-soft);
-    }
-
-    .nav-link:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-link:active {
-      transform: scale(0.95);
-    }
-
-    .nav-link.is-active {
-      color: #F6F5F1;
-      font-weight: 600;
-    }
-
-    .nav-link.is-active svg {
-      color: #B4C8EA;
-      transform: translateY(-1px) scale(1.08);
-    }
-
-    /* ==========================================================================
-       메인 컨테이너 & 섹션 호흡
-       ========================================================================== */
-    .page-shell {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-    }
-
-    .section-block {
-      scroll-margin-top: 104px;
-      width: 100%;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-bottom: 22px;
-      padding: 0 4px;
-    }
-
-    .section-caption {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-      letter-spacing: -0.01em;
-    }
-
-    .section-title {
-      font-size: clamp(1.42rem, 2.3vw, 1.8rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.3;
-      color: var(--text-primary);
-    }
-
-    /* ==========================================================================
-       차분한 무광(Matte) 벤토 카드 공통 스타일
-       ========================================================================== */
-    .bento-card {
-      position: relative;
-      background-color: var(--card-surface);
-      border: 1px solid var(--card-edge);
-      border-radius: var(--radius-card);
-      padding: var(--card-padding);
-      box-shadow: var(--shadow-card);
-      transition: background-color var(--duration-soft) var(--ease-soft),
-                  border-color var(--duration-soft) var(--ease-soft),
-                  transform var(--duration-soft) var(--ease-soft),
-                  box-shadow var(--duration-soft) var(--ease-soft);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .bento-card:hover {
-        background-color: var(--card-surface-hover);
-        border-color: var(--card-edge-hover);
-        box-shadow: var(--shadow-card-hover);
-        transform: translateY(-3px);
+    downloadReportBtn.addEventListener("click", () => {
+      const item = attachments.find((a) => a.id === currentReportId);
+      if (!item) return;
+      let href = item.dataUrl;
+      let shouldRevoke = false;
+      if (!href && item.textContent) {
+        const blob = new Blob([item.textContent], { type: "text/plain;charset=utf-8" });
+        href = URL.createObjectURL(blob);
+        shouldRevoke = true;
       }
-    }
-
-    /* 스크롤 순차 등장 (기본 visible 유지: 어떤 브라우저에서도 빈 화면 방지) */
-    .reveal-item {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition: opacity 0.72s var(--ease-soft),
-                  transform 0.72s var(--ease-soft);
-      transition-delay: var(--reveal-delay, 0ms);
-    }
-
-    .reveal-item.reveal-pending {
-      opacity: 0;
-      transform: translateY(22px) scale(0.985);
-    }
-
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal-item {
-        opacity: 1;
-        transform: none;
-      }
-    }
-
-    /* ==========================================================================
-       1. BENTO HERO (여유로운 4열 비대칭 대시보드)
-       ========================================================================== */
-    .hero-bento {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: minmax(186px, auto);
-      gap: var(--grid-gap);
-    }
-
-    .tile-profile {
-      grid-column: span 2;
-      grid-row: span 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 28px;
-    }
-
-    .school-caption {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-    }
-
-    .profile-heading-group {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 12px;
-    }
-
-    .hero-name {
-      font-size: clamp(1.95rem, 3vw, 2.48rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      color: var(--text-primary);
-    }
-
-    .hero-name-en {
-      font-weight: 500;
-      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-      color: var(--text-muted);
-      letter-spacing: -0.01em;
-      margin-left: 8px;
-      display: inline-block;
-    }
-
-    .hero-headline {
-      font-size: clamp(1.04rem, 1.3vw, 1.15rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.55;
-      color: var(--text-primary);
-    }
-
-    .hero-subcopy {
-      font-size: 0.94rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-    }
-
-    .hero-bottom-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      padding-top: 16px;
-      border-top: 1px solid var(--card-edge);
-    }
-
-    .hero-stat {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-    }
-
-    .hero-stat-value {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-stat-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 21px;
-      border-radius: var(--radius-pill);
-      font-size: 0.89rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: background-color var(--duration-soft) var(--ease-soft),
-                  color var(--duration-soft) var(--ease-soft),
-                  border-color var(--duration-soft) var(--ease-soft),
-                  transform 0.3s var(--ease-soft);
-      white-space: nowrap;
-    }
-
-    .btn-pill:active {
-      transform: scale(0.97);
-    }
-
-    .btn-pill--primary {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .btn-pill--primary:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-pill--subtle {
-      background-color: var(--card-surface-soft);
-      color: var(--text-primary);
-      border: 1px solid var(--card-edge);
-    }
-
-    .btn-pill--subtle:hover {
-      background-color: #2B2D35;
-      border-color: var(--card-edge-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-pill--sage {
-      background-color: var(--sage-soft);
-      color: var(--sage);
-      border: 1px solid rgba(157, 181, 168, 0.24);
-    }
-
-    .btn-pill--sage:hover {
-      background-color: rgba(157, 181, 168, 0.22);
-      transform: translateY(-2px);
-    }
-
-    .btn-pill--sm {
-      min-height: 38px;
-      padding: 7px 15px;
-      font-size: 0.82rem;
-    }
-
-    /* 현재 집중 분야(Now) 타일 (1x1) */
-    .tile-now {
-      grid-column: span 1;
-      grid-row: span 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .tile-eyebrow {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: -0.01em;
-    }
-
-    .now-text {
-      font-size: 0.95rem;
-      font-weight: 500;
-      line-height: 1.65;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .now-note {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 8px;
-    }
-
-    /* 관심 분야 키워드 타일 (1x1) */
-    .tile-identity {
-      grid-column: span 1;
-      grid-row: span 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 28px;
-    }
-
-    .identity-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .identity-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background-color: rgba(255, 255, 255, 0.022);
-      transition: background-color var(--duration-soft) var(--ease-soft),
-                  transform var(--duration-soft) var(--ease-soft);
-    }
-
-    .identity-row:hover {
-      background-color: rgba(255, 255, 255, 0.05);
-      transform: translateX(4px);
-    }
-
-    .identity-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .identity-icon svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .identity-copy {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .identity-key {
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-    }
-
-    .identity-desc {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* 스킬 & 관심사 정적 칩 타일 (2x1) */
-    .tile-skills {
-      grid-column: span 2;
-      grid-row: span 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .skills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .skill-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 15px;
-      border-radius: var(--radius-pill);
-      background-color: var(--card-surface-soft);
-      font-size: 0.83rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: -0.01em;
-      transition: background-color var(--duration-soft) var(--ease-soft),
-                  color var(--duration-soft) var(--ease-soft),
-                  transform 0.35s var(--ease-soft);
-    }
-
-    .skill-pill:hover {
-      background-color: #2C2E36;
-      color: var(--text-primary);
-      transform: translateY(-2px);
-    }
-
-    /* ==========================================================================
-       2. PROJECTS & RESEARCH SHOWCASE (활동별 보고서 첨부 통합)
-       ========================================================================== */
-    .projects-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .filter-bar {
-      position: relative;
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      align-items: center;
-      padding: 5px;
-      border-radius: var(--radius-pill);
-      background-color: var(--card-surface);
-      border: 1px solid var(--card-edge);
-    }
-
-    .filter-indicator {
-      position: absolute;
-      top: 5px;
-      left: 0;
-      height: calc(100% - 10px);
-      border-radius: var(--radius-pill);
-      background-color: var(--accent);
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0;
-      transition: transform 0.48s var(--ease-soft),
-                  width 0.48s var(--ease-soft),
-                  opacity 0.25s ease;
-      will-change: transform, width;
-    }
-
-    .filter-chip {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 7px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--text-secondary);
-      background-color: transparent;
-      transition: color var(--duration-soft) var(--ease-soft),
-                  transform 0.25s var(--ease-soft);
-      white-space: nowrap;
-    }
-
-    .filter-count {
-      font-size: 0.76rem;
-      opacity: 0.65;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .filter-chip:hover {
-      color: var(--text-primary);
-    }
-
-    .filter-chip:active {
-      transform: scale(0.96);
-    }
-
-    .filter-chip.is-active {
-      color: var(--accent-ink);
-      font-weight: 600;
-    }
-
-    .filter-chip.is-active .filter-count {
-      opacity: 0.78;
-    }
-
-    /* 관리자 모드 안내 바 (잠금 해제 시 부드럽게 펼쳐짐) */
-    .owner-banner-drawer {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transform: translateY(-6px);
-      transition: grid-template-rows 0.5s var(--ease-soft),
-                  opacity 0.4s var(--ease-soft),
-                  transform 0.5s var(--ease-soft),
-                  margin-bottom 0.5s var(--ease-soft);
-      margin-bottom: 0;
-      pointer-events: none;
-    }
-
-    .owner-banner-drawer.is-open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      transform: translateY(0);
-      margin-bottom: 20px;
-      pointer-events: auto;
-    }
-
-    .owner-banner-inner {
-      overflow: hidden;
-    }
-
-    .owner-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      padding: 16px 22px;
-      border-radius: 22px;
-      background-color: #1E2025;
-      border: 1px solid rgba(157, 181, 168, 0.24);
-    }
-
-    .owner-banner-copy {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.85rem;
-      color: var(--text-primary);
-    }
-
-    .owner-banner-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: var(--sage);
-      flex-shrink: 0;
-    }
-
-    .owner-banner-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: var(--grid-gap);
-    }
-
-    .project-card {
-      grid-column: span 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-    }
-
-    .projects-grid.is-all .project-card:nth-child(1),
-    .projects-grid.is-all .project-card:nth-child(2) {
-      grid-column: span 3;
-    }
-
-    .projects-grid.is-filtered .project-card {
-      grid-column: span 3;
-    }
-
-    .projects-grid.is-single .project-card {
-      grid-column: span 6;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .project-card:hover {
-        transform: translateY(-5px);
-      }
-    }
-
-    .project-card:active {
-      transform: scale(0.975);
-    }
-
-    .project-card.is-entering {
-      animation: cardFadeIn 0.56s var(--ease-soft) both;
-    }
-
-    @keyframes cardFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.975);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .project-meta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .project-meta-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .project-index {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .cat-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-    }
-
-    .project-period {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .project-body {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .project-title {
-      font-size: 1.14rem;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.42;
-      color: var(--text-primary);
-    }
-
-    .project-summary {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.68;
-    }
-
-    .project-attachment-cue {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 12px;
-      width: fit-content;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.77rem;
-      font-weight: 600;
-    }
-
-    .project-footer {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px;
-      padding-top: 4px;
-    }
-
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
-    .tag-chip {
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background-color: var(--card-surface-soft);
-      font-size: 0.76rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    .project-open-cue {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background-color: var(--card-surface-soft);
-      color: var(--text-secondary);
-      flex-shrink: 0;
-      transition: background-color var(--duration-soft) var(--ease-soft),
-                  color var(--duration-soft) var(--ease-soft),
-                  transform var(--duration-soft) var(--ease-soft);
-    }
-
-    .project-card:hover .project-open-cue {
-      background-color: var(--accent-soft-strong);
-      color: var(--accent);
-      transform: translate(3px, -3px) scale(1.06);
-    }
-
-    /* ==========================================================================
-       3. ACTIVITY TIMELINE (2026년 활동 이력)
-       ========================================================================== */
-    .timeline-card {
-      padding: 36px 38px;
-    }
-
-    .timeline-list {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-left: 26px;
-      list-style: none;
-    }
-
-    .timeline-list::before {
-      content: "";
-      position: absolute;
-      left: 5px;
-      top: 14px;
-      bottom: 14px;
-      width: 1px;
-      background-color: rgba(234, 232, 227, 0.12);
-    }
-
-    .timeline-item {
-      position: relative;
-      cursor: pointer;
-    }
-
-    .timeline-box {
-      display: grid;
-      grid-template-columns: 132px minmax(0, 1fr);
-      gap: 8px 24px;
-      padding: 16px 18px;
-      border-radius: 18px;
-      border: 1px solid transparent;
-      transition: background-color var(--duration-soft) var(--ease-soft),
-                  border-color var(--duration-soft) var(--ease-soft),
-                  transform var(--duration-soft) var(--ease-soft);
-    }
-
-    .timeline-item:hover .timeline-box,
-    .timeline-item.is-active .timeline-box {
-      background-color: rgba(255, 255, 255, 0.038);
-      border-color: rgba(142, 164, 200, 0.22);
-      transform: translateX(6px);
-    }
-
-    .timeline-dot {
-      position: absolute;
-      left: -25px;
-      top: 23px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background-color: var(--card-surface);
-      border: 2px solid var(--text-muted);
-      box-shadow: 0 0 0 0 rgba(142, 164, 200, 0);
-      transition: border-color var(--duration-soft) var(--ease-soft),
-                  background-color var(--duration-soft) var(--ease-soft),
-                  box-shadow var(--duration-soft) var(--ease-soft),
-                  transform var(--duration-soft) var(--ease-soft);
-    }
-
-    .timeline-item:hover .timeline-dot,
-    .timeline-item.is-active .timeline-dot {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 5px rgba(142, 164, 200, 0.22);
-      transform: scale(1.12);
-    }
-
-    .timeline-date {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      padding-top: 2px;
-    }
-
-    .timeline-content {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .timeline-title {
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--text-primary);
-      line-height: 1.48;
-    }
-
-    .timeline-desc {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    /* ==========================================================================
-       4. CONTACT & FOOTER
-       ========================================================================== */
-    .contact-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 24px;
-      padding: 46px 32px 38px;
-    }
-
-    .contact-quote {
-      font-size: clamp(1.15rem, 2vw, 1.42rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.5;
-      color: var(--text-primary);
-      max-width: 520px;
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .footer-copy {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      padding-top: 8px;
-    }
-
-    /* ==========================================================================
-       공통 모달 (PC/태블릿) & 바텀 시트 (모바일)
-       ========================================================================== */
-    .detail-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(10, 11, 13, 0.74);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity var(--duration-soft) var(--ease-soft),
-                  visibility var(--duration-soft) var(--ease-soft);
-    }
-
-    .detail-backdrop.is-open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .detail-sheet {
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      max-height: min(88vh, 820px);
-      display: flex;
-      flex-direction: column;
-      background-color: #1B1C20;
-      border: 1px solid var(--card-edge);
-      border-radius: 30px;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.58);
-      overflow: hidden;
-      transform: translateY(26px) scale(0.955);
-      opacity: 0;
-      transition: transform var(--duration-soft) var(--ease-soft),
-                  opacity var(--duration-soft) var(--ease-soft);
-    }
-
-    .detail-sheet--compact {
-      max-width: 420px;
-    }
-
-    .detail-backdrop.is-open .detail-sheet {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-    }
-
-    .sheet-handle-wrap {
-      display: none;
-      justify-content: center;
-      padding: 12px 0 4px;
-      flex-shrink: 0;
-      touch-action: none;
-    }
-
-    .sheet-handle {
-      width: 40px;
-      height: 4px;
-      border-radius: var(--radius-pill);
-      background-color: rgba(234, 232, 227, 0.22);
-    }
-
-    .sheet-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 28px 32px 20px;
-      border-bottom: 1px solid var(--card-edge);
-      flex-shrink: 0;
-    }
-
-    .sheet-header-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .sheet-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .sheet-title {
-      font-size: clamp(1.18rem, 2vw, 1.4rem);
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.38;
-      color: var(--text-primary);
-    }
-
-    .sheet-close-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background-color: var(--card-surface-soft);
-      color: var(--text-secondary);
-      flex-shrink: 0;
-      transition: background-color 0.25s var(--ease-soft),
-                  color 0.25s var(--ease-soft),
-                  transform 0.25s var(--ease-soft);
-    }
-
-    .sheet-close-btn:hover {
-      background-color: #2E3038;
-      color: var(--text-primary);
-    }
-
-    .sheet-close-btn:active {
-      transform: scale(0.95);
-    }
-
-    .sheet-body {
-      padding: 24px 32px 32px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      overscroll-behavior: contain;
-    }
-
-    .detail-summary-box {
-      font-size: 0.94rem;
-      color: var(--text-primary);
-      line-height: 1.7;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background-color: var(--accent-soft);
-    }
-
-    .detail-section-card {
-      padding: 18px 20px;
-      border-radius: 20px;
-      background-color: rgba(255, 255, 255, 0.025);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .detail-section-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: -0.01em;
-    }
-
-    .detail-section-text {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      line-height: 1.72;
-    }
-
-    .sheet-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* 프로젝트 상세 내부: 첨부 보고서 영역 */
-    .project-files-section {
-      margin-top: 6px;
-      padding-top: 20px;
-      border-top: 1px solid var(--card-edge);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .project-files-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .project-files-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.015em;
-    }
-
-    .attached-file-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .attached-file-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 16px;
-      border-radius: 18px;
-      background-color: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--card-edge);
-      transition: background-color 0.3s var(--ease-soft), transform 0.3s var(--ease-soft);
-    }
-
-    .attached-file-row:hover {
-      background-color: rgba(255, 255, 255, 0.055);
-    }
-
-    .attached-file-main {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-      text-align: left;
-    }
-
-    .file-ext-badge {
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background-color: var(--card-surface-soft);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .attached-file-info {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .attached-file-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .attached-file-meta {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-    }
-
-    .privacy-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      font-size: 0.72rem;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    .privacy-pill--private {
-      background-color: var(--sage-soft);
-      color: var(--sage);
-    }
-
-    .privacy-pill--public {
-      background-color: rgba(234, 232, 227, 0.06);
-      color: var(--text-muted);
-    }
-
-    .attached-empty {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      padding: 14px 16px;
-      border-radius: 16px;
-      background-color: rgba(255, 255, 255, 0.02);
-    }
-
-    /* 모달 내 인라인 업로드 컴포저 (관리자 전용) */
-    .inline-uploader {
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-      padding: 18px;
-      border-radius: 20px;
-      background-color: rgba(142, 164, 200, 0.06);
-      border: 1px solid rgba(142, 164, 200, 0.2);
-    }
-
-    .inline-uploader.is-open {
-      display: flex;
-      animation: cardFadeIn 0.36s var(--ease-soft) both;
-    }
-
-    .upload-dropzone {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 20px 16px;
-      border-radius: 16px;
-      background-color: var(--bg-base);
-      border: 1.5px dashed rgba(234, 232, 227, 0.16);
-      text-align: center;
-      cursor: pointer;
-      transition: background-color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft);
-    }
-
-    .upload-dropzone:hover,
-    .upload-dropzone.is-dragover {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .upload-dropzone input[type="file"] {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      cursor: pointer;
-    }
-
-    .upload-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .upload-sub {
-      font-size: 0.77rem;
-      color: var(--text-muted);
-    }
-
-    .selected-file-pill {
-      display: none;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
-      max-width: 100%;
-    }
-
-    .selected-file-pill.is-visible {
-      display: inline-flex;
-    }
-
-    .form-field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .form-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background-color: var(--bg-base);
-      border: 1px solid var(--card-edge);
-      color: var(--text-primary);
-      font-size: 0.88rem;
-      transition: border-color 0.25s var(--ease-soft);
-    }
-
-    .form-input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .uploader-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .visibility-toggle {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: var(--radius-pill);
-      background-color: var(--bg-base);
-      border: 1px solid var(--card-edge);
-      gap: 4px;
-    }
-
-    .vis-opt {
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 0.79rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      transition: background-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
-    }
-
-    .vis-opt.is-active {
-      background-color: var(--card-surface-soft);
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* 보고서 미리보기 영역 */
-    .report-preview-box {
-      border-radius: 18px;
-      background-color: var(--bg-base);
-      border: 1px solid var(--card-edge);
-      overflow: hidden;
-    }
-
-    .report-preview-text {
-      padding: 20px;
-      font-size: 0.89rem;
-      color: var(--text-primary);
-      line-height: 1.78;
-      white-space: pre-wrap;
-      max-height: 320px;
-      overflow-y: auto;
-    }
-
-    .report-preview-img {
-      display: block;
-      width: 100%;
-      max-height: 380px;
-      object-fit: contain;
-      background-color: #0E0F11;
-    }
-
-    .report-preview-pdf {
-      display: block;
-      width: 100%;
-      height: 360px;
-      border: none;
-    }
-
-    .report-preview-fallback {
-      padding: 26px 20px;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .report-modal-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding-top: 6px;
-    }
-
-    .btn-danger-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 38px;
-      padding: 7px 15px;
-      border-radius: var(--radius-pill);
-      background-color: var(--danger-soft);
-      color: var(--danger);
-      font-size: 0.83rem;
-      font-weight: 600;
-      transition: background-color 0.25s var(--ease-soft);
-    }
-
-    .btn-danger-ghost:hover {
-      background-color: rgba(209, 139, 139, 0.24);
-    }
-
-    .pin-error {
-      font-size: 0.82rem;
-      color: var(--danger);
-      min-height: 18px;
-    }
-
-    /* ==========================================================================
-       하단 둥근 무광 토스트 알림
-       ========================================================================== */
-    .soft-toast {
-      position: fixed;
-      left: 50%;
-      bottom: 28px;
-      transform: translate(-50%, 18px);
-      z-index: 120;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      border-radius: var(--radius-pill);
-      background-color: #24262C;
-      border: 1px solid var(--card-edge-hover);
-      box-shadow: var(--shadow-floating);
-      color: var(--text-primary);
-      font-size: 0.88rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      max-width: calc(100vw - 32px);
-      opacity: 0;
-      pointer-events: none;
-      transition: transform var(--duration-soft) var(--ease-soft),
-                  opacity var(--duration-soft) var(--ease-soft);
-    }
-
-    .soft-toast.is-visible {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
-
-    .toast-check {
-      width: 17px;
-      height: 17px;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       기기별 반응형 레이아웃
-       ========================================================================== */
-    @media (max-width: 1024px) {
-      .hero-bento {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .tile-profile {
-        grid-column: span 2;
-        grid-row: span 1;
-      }
-
-      .tile-now,
-      .tile-identity {
-        grid-column: span 1;
-      }
-
-      .tile-skills {
-        grid-column: span 2;
-      }
-
-      .projects-grid,
-      .projects-grid.is-all,
-      .projects-grid.is-filtered {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .projects-grid .project-card,
-      .projects-grid.is-all .project-card:nth-child(1),
-      .projects-grid.is-all .project-card:nth-child(2),
-      .projects-grid.is-filtered .project-card {
-        grid-column: span 1;
-      }
-
-      .projects-grid.is-single .project-card {
-        grid-column: span 2;
-      }
-
-      .nav-link,
-      .filter-chip,
-      .btn-pill {
-        min-height: 44px;
-      }
-    }
-
-    @media (max-width: 767px) {
-      body {
-        padding-top: 28px;
-        padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
-      }
-
-      .page-shell {
-        padding: 0 18px;
-        gap: 44px;
-      }
-
-      .section-block {
-        scroll-margin-top: 24px;
-      }
-
-      .bento-card {
-        border-radius: var(--radius-card-mobile);
-        padding: 25px;
-      }
-
-      .hero-bento,
-      .projects-grid,
-      .projects-grid.is-all,
-      .projects-grid.is-filtered,
-      .projects-grid.is-single {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-      }
-
-      .tile-profile,
-      .tile-now,
-      .tile-identity,
-      .tile-skills,
-      .projects-grid .project-card,
-      .projects-grid.is-all .project-card:nth-child(1),
-      .projects-grid.is-all .project-card:nth-child(2),
-      .projects-grid.is-filtered .project-card,
-      .projects-grid.is-single .project-card {
-        grid-column: span 1;
-        grid-row: span 1;
-      }
-
-      .hero-name-en {
-        display: block;
-        margin-left: 0;
-        margin-top: 4px;
-      }
-
-      .projects-toolbar {
-        width: 100%;
-        justify-content: flex-start;
-      }
-
-      .filter-bar {
-        border-radius: 22px;
-        width: 100%;
-      }
-
-      .filter-indicator {
-        display: none;
-      }
-
-      .filter-chip.is-active {
-        background-color: var(--accent);
-      }
-
-      /* 모바일 하단 고정 도크 (밑이 뜨거나 글자가 비치지 않도록 하단 밀착) */
-      .floating-nav {
-        top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        transform: none;
-        width: 100%;
-        max-width: 100%;
-        border-radius: 24px 24px 0 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
-        padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-        gap: 4px;
-        justify-content: space-between;
-        background: rgba(24, 25, 29, 0.97);
-        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.42);
-      }
-
-      .nav-indicator {
-        top: 8px;
-        height: 48px;
-        border-radius: 16px;
-      }
-
-      .nav-brand,
-      .nav-divider {
-        display: none;
-      }
-
-      .nav-link {
-        flex: 1;
-        flex-direction: column;
-        gap: 3px;
-        padding: 7px 6px;
-        min-height: 48px;
-        font-size: 0.72rem;
-      }
-
-      .nav-link svg {
-        display: block;
-        width: 17px;
-        height: 17px;
-      }
-
-      .timeline-card {
-        padding: 26px 22px;
-      }
-
-      .timeline-box {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 4px;
-        padding: 14px 14px;
-      }
-
-      .timeline-dot {
-        top: 20px;
-      }
-
-      /* 모바일 바텀 시트 자동 분기 */
-      .detail-backdrop {
-        align-items: flex-end;
-        padding: 0;
-      }
-
-      .detail-sheet,
-      .detail-sheet--compact {
-        max-width: 100%;
-        max-height: 90vh;
-        border-radius: 28px 28px 0 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
-        transform: translateY(100%);
-        opacity: 1;
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-
-      .detail-backdrop.is-open .detail-sheet {
-        transform: translateY(0);
-      }
-
-      .sheet-handle-wrap {
-        display: flex;
-      }
-
-      .sheet-header {
-        padding: 14px 22px 18px;
-      }
-
-      .sheet-body {
-        padding: 20px 22px 28px;
-      }
-
-      .soft-toast {
-        bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-      }
-    }
-  </style>
-</head>
-<body>
-  <!-- 상단 초슬림 스크롤 진행 바 -->
-  <div class="scroll-progress" aria-hidden="true">
-    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-  </div>
-
-  <!-- ========================================================================
-       [수정 구역: 플로팅 내비게이션 바]
-       PC/태블릿에서는 상단 중앙, 모바일에서는 하단 플로팅 독으로 자동 전환됩니다.
-       ======================================================================== -->
-  <nav class="floating-nav" id="floatingNav" aria-label="주요 섹션 이동">
-    <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-    <a href="#hero" class="nav-brand">박예준</a>
-    <span class="nav-divider" aria-hidden="true"></span>
-    <a href="#hero" class="nav-link is-active" data-section="hero">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="3" width="7" height="7" rx="2"></rect>
-        <rect x="14" y="3" width="7" height="7" rx="2"></rect>
-        <rect x="3" y="14" width="7" height="7" rx="2"></rect>
-        <rect x="14" y="14" width="7" height="7" rx="2"></rect>
-      </svg>
-      <span>소개</span>
-    </a>
-    <a href="#projects" class="nav-link" data-section="projects">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="4" y="4" width="16" height="16" rx="3"></rect>
-        <rect x="9" y="9" width="6" height="6" rx="1"></rect>
-        <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"></path>
-      </svg>
-      <span>작업</span>
-    </a>
-    <a href="#timeline" class="nav-link" data-section="timeline">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M12 7v5l3 2"></path>
-      </svg>
-      <span>이력</span>
-    </a>
-    <a href="#contact" class="nav-link" data-section="contact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
-        <path d="m4 7 8 6 8-6"></path>
-      </svg>
-      <span>연락</span>
-    </a>
-  </nav>
-
-  <main class="page-shell">
-    <!-- ======================================================================
-         1. BENTO HERO (상단 4개 타일)
-         ====================================================================== -->
-    <section id="hero" class="section-block" aria-label="소개">
-      <div class="hero-bento">
-        <!-- [수정 구역: 메인 프로필 타일 (2x2)] -->
-        <article class="bento-card tile-profile reveal-item" style="--reveal-delay: 0ms;">
-          <div>
-            <p class="school-caption">풍무고등학교 · 과학독서토론반 · 2029년 졸업 예정</p>
-
-            <div class="profile-heading-group">
-              <h1 class="hero-name">
-                박예준 <span class="hero-name-en">Park Ye-jun</span>
-              </h1>
-              <p class="hero-headline">
-                저전력 반도체 아키텍처와 지속 가능한 하드웨어 기술을 탐구하는 예비 반도체 설계사입니다.
-              </p>
-              <p class="hero-subcopy">
-                물리학적 원리를 실제 회로로 옮겨 보고, 떠오른 아이디어를 웹과 보고서로 차분히 정리해 기록합니다.
-              </p>
-            </div>
-          </div>
-
-          <div class="hero-bottom-bar">
-            <div class="hero-stats" aria-label="기록 요약">
-              <div class="hero-stat">
-                <span class="hero-stat-value" id="statProjectCount">5</span>
-                <span class="hero-stat-label">탐구 프로젝트</span>
-              </div>
-              <div class="hero-stat">
-                <span class="hero-stat-value" id="statReportCount">1</span>
-                <span class="hero-stat-label">첨부 보고서</span>
-              </div>
-              <div class="hero-stat">
-                <span class="hero-stat-value">2026</span>
-                <span class="hero-stat-label">활동 아카이브</span>
-              </div>
-            </div>
-
-            <div class="hero-actions">
-              <a href="#projects" class="btn-pill btn-pill--primary">
-                <span>프로젝트 보기</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M13 5l7 7-7 7"></path>
-                </svg>
-              </a>
-              <a href="#timeline" class="btn-pill btn-pill--subtle">
-                <span>활동 이력</span>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- [수정 구역: 요즘 집중하는 것 타일 (1x1)] -->
-        <article class="bento-card tile-now reveal-item" style="--reveal-delay: 60ms;">
-          <p class="tile-eyebrow">요즘 집중하고 있는 것</p>
-          <div>
-            <p class="now-text">
-              저전력 회로 설계 기초 · AI 데이터센터 효율화 탐구 · 프론트엔드 UI 구현
-            </p>
-            <p class="now-note">2026년 기준 탐구와 실습을 병행하며 정리 중입니다.</p>
-          </div>
-        </article>
-
-        <!-- [수정 구역: 관심 분야 키워드 타일 (1x1)] -->
-        <article class="bento-card tile-identity reveal-item" style="--reveal-delay: 110ms;">
-          <p class="tile-eyebrow">주로 하는 활동</p>
-          <div class="identity-list">
-            <div class="identity-row">
-              <div class="identity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="5" y="5" width="14" height="14" rx="3"></rect>
-                  <rect x="9" y="9" width="6" height="6" rx="1"></rect>
-                  <path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"></path>
-                </svg>
-              </div>
-              <div class="identity-copy">
-                <span class="identity-key">반도체 탐구</span>
-                <span class="identity-desc">저전력·친환경 아키텍처</span>
-              </div>
-            </div>
-
-            <div class="identity-row">
-              <div class="identity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="2.2"></circle>
-                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(35 12 12)"></ellipse>
-                  <ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-35 12 12)"></ellipse>
-                </svg>
-              </div>
-              <div class="identity-copy">
-                <span class="identity-key">물리 실험</span>
-                <span class="identity-desc">사이언스플러스 물리팀</span>
-              </div>
-            </div>
-
-            <div class="identity-row">
-              <div class="identity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path>
-                </svg>
-              </div>
-              <div class="identity-copy">
-                <span class="identity-key">웹 제작</span>
-                <span class="identity-desc">HTML·CSS·JS 구현</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- [수정 구역: 스킬 & 관심사 정적 칩 타일 (2x1)] -->
-        <article class="bento-card tile-skills reveal-item" style="--reveal-delay: 150ms;">
-          <p class="tile-eyebrow">다루고 관심 두는 것들</p>
-          <div class="skills-wrap" id="skillsContainer" aria-label="보유 스킬 및 관심 분야 목록"></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         2. PROJECTS & RESEARCH SHOWCASE (각 활동 안에 보고서 첨부)
-         ====================================================================== -->
-    <section id="projects" class="section-block" aria-labelledby="projectsHeading">
-      <div class="section-head reveal-item">
-        <div>
-          <span class="section-caption">각 활동을 누르면 상세 내용과 첨부 보고서를 확인할 수 있습니다</span>
-          <h2 id="projectsHeading" class="section-title">프로젝트와 탐구 기록</h2>
-        </div>
-
-        <div class="projects-toolbar">
-          <div class="filter-bar" id="filterBar" role="tablist" aria-label="프로젝트 카테고리 필터">
-            <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
-            <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="All">전체 <span class="filter-count" data-count="All">5</span></button>
-            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Research">반도체·탐구 <span class="filter-count" data-count="Research">2</span></button>
-            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Hardware">물리·실험 <span class="filter-count" data-count="Hardware">2</span></button>
-            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Web">웹·개발 <span class="filter-count" data-count="Web">1</span></button>
-          </div>
-
-          <button type="button" id="ownerToggleBtn" class="btn-pill btn-pill--subtle btn-pill--sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="3"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span id="ownerToggleLabel">나만 편집</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 관리자 모드 활성화 시 부드럽게 펼쳐지는 백업/안내 바 -->
-      <div id="ownerBannerDrawer" class="owner-banner-drawer" aria-hidden="true">
-        <div class="owner-banner-inner">
-          <div class="owner-banner">
-            <div class="owner-banner-copy">
-              <span class="owner-banner-dot" aria-hidden="true"></span>
-              <span>관리자 모드 · 원하는 활동 카드를 열어 보고서를 바로 첨부하거나 공개 여부를 바꿀 수 있습니다.</span>
-            </div>
-            <div class="owner-banner-actions">
-              <button type="button" id="exportBackupBtn" class="btn-pill btn-pill--subtle btn-pill--sm">백업 내보내기</button>
-              <button type="button" id="importBackupBtn" class="btn-pill btn-pill--subtle btn-pill--sm">백업 불러오기</button>
-              <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div id="projectsGrid" class="projects-grid is-all" aria-live="polite"></div>
-    </section>
-
-    <!-- ======================================================================
-         3. ACTIVITY TIMELINE (2026년 활동 이력)
-         ====================================================================== -->
-    <section id="timeline" class="section-block" aria-labelledby="timelineHeading">
-      <div class="section-head reveal-item">
-        <div>
-          <span class="section-caption">차곡차곡 쌓아 온 시간</span>
-          <h2 id="timelineHeading" class="section-title">2026년 활동 이력</h2>
-        </div>
-      </div>
-
-      <!-- [수정 구역: 활동 이력 타임라인 목록] -->
-      <div class="bento-card timeline-card reveal-item">
-        <ol class="timeline-list" id="timelineList">
-          <li class="timeline-item is-active">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.11 — 12</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">AI 데이터센터 저전력화(PIM &amp; 액침 냉각) 탐구 발표</h3>
-                <p class="timeline-desc">교내 심화 탐구</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.09 — 12</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">교내 과학 프로그램 '사이언스플러스(Science Plus)' 물리팀</h3>
-                <p class="timeline-desc">무선 전력 전송 회로 제작 및 저항 측정 실험</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.09</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">컴퓨터활용능력 2급 필기 합격</h3>
-                <p class="timeline-desc">대한상공회의소</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.08</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">서울대학교 생명과학 현미경 실습 프로그램 수료</h3>
-                <p class="timeline-desc">양파 뿌리·검정말·해캄·혈액 세포 슬라이드 직접 제작 및 관찰</p>
-              </div>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-box">
-              <span class="timeline-date">2026.08</span>
-              <div class="timeline-content">
-                <h3 class="timeline-title">커뮤니티 프론트엔드 웹 포털 제작 및 GitHub Pages 배포</h3>
-                <p class="timeline-desc">HTML·CSS·JavaScript 기반 반응형 포털 구축 및 운영</p>
-              </div>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         4. CONTACT & FOOTER
-         ====================================================================== -->
-    <footer id="contact" class="section-block" aria-label="연락처 및 푸터">
-      <!-- [수정 구역: 연락처 이메일 주소 및 GitHub / 기록 링크] -->
-      <div class="bento-card contact-card reveal-item">
-        <p class="contact-quote">새로운 회로와 아이디어를 함께 탐구할 이야기를 기다립니다.</p>
-
-        <div class="contact-actions">
-          <button
-            type="button"
-            id="copyEmailBtn"
-            class="btn-pill btn-pill--primary"
-            data-email="your.email@example.com"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="9" y="9" width="13" height="13" rx="3"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-            </svg>
-            <span>이메일 복사</span>
-          </button>
-
-          <button
-            type="button"
-            class="btn-pill btn-pill--subtle social-link-btn"
-            data-label="GitHub"
-            data-url="#"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path>
-            </svg>
-            <span>GitHub</span>
-          </button>
-
-          <button
-            type="button"
-            class="btn-pill btn-pill--subtle social-link-btn"
-            data-label="기록 / X"
-            data-url="#"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"></path>
-            </svg>
-            <span>기록 / X</span>
-          </button>
-        </div>
-
-        <p class="footer-copy">© 2026 박예준 · 탐구와 작업 기록</p>
-      </div>
-    </footer>
-  </main>
-
-  <!-- ========================================================================
-       모달 1: 프로젝트 상세 보기 + 해당 활동에 보고서 첨부/열람
-       ======================================================================== -->
-  <div id="projectModal" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="detail-sheet" id="detailSheet">
-      <div class="sheet-handle-wrap" id="sheetHandle" aria-hidden="true">
-        <div class="sheet-handle"></div>
-      </div>
-
-      <div class="sheet-header">
-        <div class="sheet-header-meta">
-          <div class="sheet-meta-row">
-            <span id="modalCategory" class="cat-label"></span>
-            <span id="modalPeriod" class="project-period"></span>
-          </div>
-          <h3 id="modalTitle" class="sheet-title"></h3>
-        </div>
-        <button type="button" id="closeModalBtn" class="sheet-close-btn" aria-label="상세 보기 닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="sheet-body">
-        <p id="modalSummary" class="detail-summary-box"></p>
-
-        <div class="detail-section-card">
-          <span class="detail-section-label">배경과 목표</span>
-          <p id="modalBackground" class="detail-section-text"></p>
-        </div>
-
-        <div class="detail-section-card">
-          <span class="detail-section-label">진행한 내용</span>
-          <p id="modalExecution" class="detail-section-text"></p>
-        </div>
-
-        <div class="detail-section-card">
-          <span class="detail-section-label">느낀 점과 배운 것</span>
-          <p id="modalInsight" class="detail-section-text"></p>
-        </div>
-
-        <div id="modalTags" class="sheet-tags"></div>
-
-        <!-- 이 활동에 연결된 보고서 / 첨부 파일 -->
-        <div class="project-files-section">
-          <div class="project-files-head">
-            <h4 class="project-files-title">이 활동의 보고서 · 첨부 파일</h4>
-            <button type="button" id="toggleInlineUploadBtn" class="btn-pill btn-pill--subtle btn-pill--sm">
-              + 보고서 추가
-            </button>
-          </div>
-
-          <div id="attachedFileList" class="attached-file-list"></div>
-
-          <!-- 관리자 모드에서 바로 파일을 이 활동에 첨부하는 폼 -->
-          <form id="inlineUploadForm" class="inline-uploader" novalidate>
-            <div class="upload-dropzone" id="uploadDropzone">
-              <input
-                type="file"
-                id="reportFileInput"
-                accept=".pdf,.txt,.md,.doc,.docx,.hwp,.hwpx,.ppt,.pptx,.png,.jpg,.jpeg,.webp"
-                aria-label="이 활동에 첨부할 보고서 파일 선택"
-              />
-              <p class="upload-title">보고서 파일을 끌어다 놓거나 눌러서 선택하세요</p>
-              <p class="upload-sub">PDF, HWP, DOCX, PPTX, TXT, MD, 이미지 (최대 10MB)</p>
-              <span id="selectedFilePill" class="selected-file-pill"></span>
-            </div>
-
-            <div class="form-field">
-              <label class="form-label" for="reportTitleInput">파일 표시 제목</label>
-              <input id="reportTitleInput" class="form-input" type="text" placeholder="예: 심화 탐구 최종 보고서" required />
-            </div>
-
-            <div class="uploader-footer">
-              <div class="visibility-toggle" role="radiogroup" aria-label="공개 범위 선택">
-                <button type="button" class="vis-opt is-active" data-vis="private">나만 보기</button>
-                <button type="button" class="vis-opt" data-vis="public">공개</button>
-              </div>
-              <button type="submit" class="btn-pill btn-pill--primary btn-pill--sm">이 활동에 첨부</button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       모달 2: 첨부 보고서 미리보기 / 다운로드 / 삭제
-       ======================================================================== -->
-  <div id="reportModal" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" aria-hidden="true">
-    <div class="detail-sheet" id="reportSheet">
-      <div class="sheet-handle-wrap" id="reportSheetHandle" aria-hidden="true">
-        <div class="sheet-handle"></div>
-      </div>
-
-      <div class="sheet-header">
-        <div class="sheet-header-meta">
-          <div class="sheet-meta-row">
-            <span id="reportModalParent" class="cat-label"></span>
-            <span id="reportModalDate" class="project-period"></span>
-            <span id="reportModalVis" class="privacy-pill"></span>
-          </div>
-          <h3 id="reportModalTitle" class="sheet-title"></h3>
-        </div>
-        <button type="button" id="closeReportModalBtn" class="sheet-close-btn" aria-label="미리보기 닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="sheet-body">
-        <div id="reportPreviewContainer" class="report-preview-box"></div>
-
-        <div class="report-modal-actions">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="downloadReportBtn" class="btn-pill btn-pill--primary btn-pill--sm">파일 다운로드</button>
-            <button type="button" id="toggleReportVisBtn" class="btn-pill btn-pill--subtle btn-pill--sm" style="display:none;">공개 설정 전환</button>
-          </div>
-          <button type="button" id="deleteReportBtn" class="btn-danger-ghost" style="display:none;">첨부 삭제</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       모달 3: 나만 편집 (관리자 비밀번호 잠금 해제)
-       ======================================================================== -->
-  <div id="pinModal" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" aria-hidden="true">
-    <div class="detail-sheet detail-sheet--compact">
-      <div class="sheet-header">
-        <div class="sheet-header-meta">
-          <span class="cat-label">본인 전용 편집 잠금 해제</span>
-          <h3 id="pinModalTitle" class="sheet-title">관리자 비밀번호 입력</h3>
-        </div>
-        <button type="button" id="closePinModalBtn" class="sheet-close-btn" aria-label="비밀번호 창 닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <form id="pinForm" class="sheet-body" novalidate>
-        <p class="detail-section-text">
-          비밀번호를 입력하면 각 활동 카드 안에서 보고서를 직접 첨부·삭제하고, '나만 보기' 파일까지 확인할 수 있습니다. (초기 비밀번호: <strong>2029</strong> · 코드의 [수정 구역]에서 변경 가능)
-        </p>
-        <div class="form-field">
-          <label class="form-label" for="pinInput">비밀번호</label>
-          <input id="pinInput" class="form-input" type="password" inputmode="numeric" placeholder="비밀번호 입력" autocomplete="off" required />
-        </div>
-        <p id="pinError" class="pin-error" role="alert"></p>
-        <button type="submit" class="btn-pill btn-pill--primary" style="width:100%;">잠금 해제</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 하단 둥근 무광 토스트 알림 -->
-  <div id="softToast" class="soft-toast" role="status" aria-live="polite">
-    <svg class="toast-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="10"></circle>
-      <path d="m8 12.5 2.5 2.5 5.5-5.5"></path>
-    </svg>
-    <span id="toastMessage">이메일 주소가 복사되었습니다</span>
-  </div>
-
-  <script>
-    /* ========================================================================
-       [수정 구역: 본인 전용 편집 비밀번호]
-       ======================================================================== */
-    const OWNER_PASSCODE = "2029";
+      if (!href) return;
+      const a = document.createElement("a");
+      a.href = href;
+      a.download = item.fileName || `${item.title}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (shouldRevoke) URL.revokeObjectURL(href);
+      showToast("파일 다운로드를 시작했습니다");
+    });
+
+    toggleReportVisBtn.addEventListener("click", async () => {
+      const item = attachments.find((a) => a.id === currentReportId);
+      if (!item) return;
+      item.visibility = item.visibility === "private" ? "public" : "private";
+      await saveAttachmentToStorage(item);
+      if (currentProjectId) renderProjectAttachments(currentProjectId);
+      updateSummaryCounters();
+      renderProjects(activeFilter, false);
+      openReportModal(item.id);
+      showToast(item.visibility === "private" ? "'나만 보기'로 변경되었습니다" : "'공개'로 변경되었습니다");
+    });
+
+    deleteReportBtn.addEventListener("click", async () => {
+      const id = currentReportId;
+      if (!id) return;
+      attachments = attachments.filter((a) => a.id !== id);
+      await deleteAttachmentFromStorage(id);
+      closeOverlay(reportModal);
+      if (currentProjectId) renderProjectAttachments(currentProjectId);
+      updateSummaryCounters();
+      renderProjects(activeFilter, false);
+      showToast("첨부 보고서가 삭제되었습니다");
+    });
+
+    closeReportModalBtn.addEventListener("click", () => closeOverlay(reportModal));
+    reportModal.addEventListener("click", (e) => {
+      if (e.target === reportModal) closeOverlay(reportModal);
+    });
 
     /* ========================================================================
-       [수정 구역: 스킬 & 관심사 태그 목록]
+       5. 오버레이 공통 제어 & 모바일 스와이프 닫기
        ======================================================================== */
-    const skills = [
-      "Low-Power Architecture",
-      "PIM Semiconductor",
-      "Circuit Prototyping",
-      "Electromagnetic Induction",
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-      "GitHub Pages",
-      "UI/UX Design",
-      "Astrophotography (Expert RAW)",
-      "Audio Arrangement",
-      "컴퓨터활용능력 2급(필기)"
-    ];
+    function openOverlay(el) {
+      el.classList.add("is-open");
+      el.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
 
-    /* ========================================================================
-       [수정 구역: 프로젝트 & 탐구 데이터 배열]
-       category 값: "Research" | "Hardware" | "Web"
-       ======================================================================== */
-    const projects = [
-      {
-        id: "pim-datacenter",
-        category: "Research",
-        categoryLabel: "반도체·탐구",
-        period: "2026.11 — 2026.12",
-        title: "AI 데이터센터 에너지 효율화 아키텍처 탐구",
-        summary: "PIM(Processing-in-Memory) 반도체와 액침 냉각 기술을 함께 살펴보며, 데이터센터의 전력 병목과 발열 문제를 줄일 수 있는 구조를 탐구했습니다.",
-        tags: ["PIM 반도체", "액침 냉각", "저전력 설계", "친환경 IT"],
-        details: {
-          background: "AI 모델 규모 확대에 따른 데이터센터의 막대한 전력 소모와 폰 노이만 구조의 데이터 이동 병목 현상을 분석했습니다.",
-          execution: "메모리 내부에서 직접 연산을 처리하는 PIM 아키텍처의 원리와, 비전도성 액체를 활용한 액침 냉각(Liquid Immersion Cooling)의 열효율 시너지를 조사해 발표했습니다.",
-          insight: "단일 소자의 성능 향상뿐 아니라 패키징, 열관리, 시스템 구조 전반을 함께 바라보는 친환경 반도체 설계 관점을 기를 수 있었습니다."
+    function closeOverlay(el) {
+      el.classList.remove("is-open");
+      el.setAttribute("aria-hidden", "true");
+      const anyOpen = [projectModal, reportModal, pinModal].some((m) => m.classList.contains("is-open"));
+      if (!anyOpen) document.body.classList.remove("modal-open");
+    }
+
+    closeModalBtn.addEventListener("click", () => {
+      detailSheet.style.transform = "";
+      closeOverlay(projectModal);
+    });
+
+    projectModal.addEventListener("click", (e) => {
+      if (e.target === projectModal) {
+        detailSheet.style.transform = "";
+        closeOverlay(projectModal);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (pinModal.classList.contains("is-open")) {
+        closeOverlay(pinModal);
+      } else if (reportModal.classList.contains("is-open")) {
+        closeOverlay(reportModal);
+      } else if (projectModal.classList.contains("is-open")) {
+        closeOverlay(projectModal);
+      }
+    });
+
+    function bindSwipeToDismiss(handleEl, sheetEl, backdropEl) {
+      let startY = 0;
+      let deltaY = 0;
+      let dragging = false;
+
+      handleEl.addEventListener("touchstart", (e) => {
+        if (window.innerWidth > 767) return;
+        dragging = true;
+        startY = e.touches[0].clientY;
+        deltaY = 0;
+        sheetEl.style.transition = "none";
+      }, { passive: true });
+
+      handleEl.addEventListener("touchmove", (e) => {
+        if (!dragging) return;
+        deltaY = Math.max(0, e.touches[0].clientY - startY);
+        sheetEl.style.transform = `translateY(${deltaY}px)`;
+      }, { passive: true });
+
+      handleEl.addEventListener("touchend", () => {
+        if (!dragging) return;
+        dragging = false;
+        sheetEl.style.transition = "";
+        if (deltaY > 90) {
+          sheetEl.style.transform = "";
+          closeOverlay(backdropEl);
+        } else {
+          sheetEl.style.transform = "";
         }
-      },
-      {
-        id: "wireless-power-transfer",
-        category: "Hardware",
-        categoryLabel: "물리·실험",
-        period: "2026.09 — 2026.12",
-        title: "전자기 유도 기반 무선 전력 전송 회로 제작",
-        summary: "교내 프로그램 사이언스플러스 물리팀 활동으로 트랜지스터와 코일을 이용해 무선 전력 전송 송수신 회로를 직접 설계하고 브레드보드에 구현했습니다.",
-        tags: ["전자기 유도", "2N2222A", "회로 조립", "사이언스플러스"],
-        details: {
-          background: "교과서 속 전자기 유도 법칙을 실제 작동하는 하드웨어 회로로 직접 확인해 보기 위해 진행한 물리팀 실험 프로젝트입니다.",
-          execution: "2N2222A 트랜지스터, 1kΩ 저항, 에나멜 동선 코일, 170홀 브레드보드를 활용해 발진 송신 회로와 수신 코일을 직접 만들고 테스트했습니다.",
-          insight: "코일 권선 수와 거리, 소자 배치에 따라 전력 전달 효율이 달라지는 과정을 체감하며 기초 아날로그 회로의 감각을 익혔습니다."
-        }
-      },
-      {
-        id: "vitamin-c-resistance",
-        category: "Hardware",
-        categoryLabel: "물리·실험",
-        period: "2026.11",
-        title: "비타민 C 수용액의 전기 저항 측정 실험",
-        summary: "교내 프로그램 사이언스플러스 실험 활동으로 용액 조건에 따른 전기 저항 변화를 측정하고 전해질 전도 특성을 분석했습니다.",
-        tags: ["전기 저항", "전도도 분석", "물리·화학 실험"],
-        details: {
-          background: "일상 속 유기산(비타민 C) 수용액이 지니는 전기적 특성과 이온 농도에 따른 저항 변화 원리를 탐구했습니다.",
-          execution: "조건별 수용액 시료를 준비해 전기 저항을 반복 측정하고, 오차 요인을 통제하며 데이터 패턴을 정리했습니다.",
-          insight: "이론 값과 실제 측정값 사이의 변수(접촉 저항, 온도 등)를 통제하는 실험 설계의 중요성을 체감했습니다."
-        }
-      },
-      {
-        id: "community-web-portal",
-        category: "Web",
-        categoryLabel: "웹·개발",
-        period: "2026.08",
-        title: "인터랙티브 커뮤니티 웹 포털 개발 및 배포",
-        summary: "HTML, CSS, JavaScript만으로 커스텀 테마와 아코디언 메뉴, 일일 추천 기능이 담긴 반응형 웹 포털을 제작해 GitHub Pages로 운영했습니다.",
-        tags: ["HTML·CSS·JS", "GitHub Pages", "프론트엔드", "UI 디자인"],
-        details: {
-          background: "소속 커뮤니티('푸른잎')의 소개와 스태프 프로필, 일일 추천 콘텐츠를 한눈에 볼 수 있는 전용 웹 공간을 만들고자 했습니다.",
-          execution: "외부 프레임워크 없이 커스텀 컬러와 폰트, 인터랙티브 아코디언 메뉴, 프로필 레이아웃을 직접 코딩하고 GitHub Pages로 배포했습니다.",
-          insight: "사용하는 사람 입장에서 정보 구조를 정리하고, 코드로 아이디어를 실제 화면으로 옮겨 배포하는 흐름을 익혔습니다."
-        }
-      },
-      {
-        id: "dongtan-uiseong-mou",
-        category: "Research",
-        categoryLabel: "반도체·탐구",
-        period: "2026.11",
-        title: "동탄신도시—의성군 지역 상생 교류(MOU) 제안",
-        summary: "수도권 신도시와 지방 소멸 위기 지역 간의 공간 불평등 문제를 살펴보고, 서로 보완할 수 있는 상생 교류 모델을 기획했습니다.",
-        tags: ["공간 불평등", "지역 균형 발전", "정책 기획"],
-        details: {
-          background: "인구 구조 변화와 수도권 집중화로 커지는 지역 간 격차를 자료를 바탕으로 풀어 보고자 시작한 사회 탐구 프로젝트입니다.",
-          execution: "젊은 인구와 산업 인프라가 밀집한 동탄신도시와 농업·지역 자원이 풍부한 의성군의 특성을 비교해 상호 보완적 교류(MOU) 방안을 제안했습니다.",
-          insight: "공학적 시야에 사회적·지속가능성 관점을 더해, 기술과 정책이 공동체 문제를 어떻게 풀 수 있을지 고민해 보는 계기가 되었습니다."
-        }
+      });
+    }
+
+    bindSwipeToDismiss(sheetHandle, detailSheet, projectModal);
+    bindSwipeToDismiss(reportSheetHandle, reportSheet, reportModal);
+
+    /* ========================================================================
+       6. 슬라이딩 인디케이터, 스크롤 진행 바, 스크롤 등장
+       ======================================================================== */
+    function moveIndicator(container, indicator, targetEl) {
+      if (!container || !indicator || !targetEl) return;
+      const cRect = container.getBoundingClientRect();
+      const tRect = targetEl.getBoundingClientRect();
+      if (tRect.width === 0) return;
+      indicator.style.width = `${tRect.width}px`;
+      indicator.style.transform = `translateX(${tRect.left - cRect.left}px)`;
+      indicator.style.opacity = "1";
+    }
+
+    function syncAllIndicators() {
+      const activeNav = floatingNav.querySelector(".nav-link.is-active");
+      if (activeNav) moveIndicator(floatingNav, navIndicator, activeNav);
+      const activeFilterBtn = filterBar.querySelector(".filter-chip.is-active");
+      if (activeFilterBtn) moveIndicator(filterBar, filterIndicator, activeFilterBtn);
+    }
+
+    let navClickLockUntil = 0;
+    let currentActiveSection = "hero";
+
+    function setActiveSection(sectionId) {
+      if (!sectionId) return;
+      currentActiveSection = sectionId;
+      let activeLink = null;
+      navLinks.forEach((link) => {
+        const match = link.dataset.section === sectionId;
+        link.classList.toggle("is-active", match);
+        if (match) activeLink = link;
+      });
+      if (activeLink) moveIndicator(floatingNav, navIndicator, activeLink);
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        navClickLockUntil = Date.now() + 650;
+        setActiveSection(link.dataset.section);
+      });
+    });
+
+    function detectActiveSection() {
+      if (Date.now() < navClickLockUntil) return;
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      let nextId = "hero";
+      if (scrollY <= 40) {
+        nextId = "hero";
+      } else if (scrollY + vh >= docHeight - 40) {
+        nextId = "contact";
+      } else {
+        const anchorLine = vh * 0.38;
+        sections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= anchorLine) {
+            nextId = sec.id;
+          }
+        });
       }
-    ];
 
-    /* ========================================================================
-       각 활동(projectId)에 연결되는 기본 예시 보고서
-       ======================================================================== */
-    const defaultAttachments = [
-      {
-        id: "att-pim-summary",
-        projectId: "pim-datacenter",
-        createdAt: 1764547200000,
-        title: "PIM·액침 냉각 심화 탐구 요약본",
-        date: "2026.12.01",
-        visibility: "public",
-        fileName: "AI_데이터센터_PIM_액침냉각_요약.txt",
-        fileExt: "TXT",
-        mimeType: "text/plain",
-        fileSize: 812,
-        textContent: "[AI 데이터센터 에너지 효율화 아키텍처 탐구 요약]\n\n1. 문제 의식\n- 대규모 AI 추론·학습 과정에서 메모리와 연산 장치 간 데이터 이동(폰 노이만 병목)이 전체 전력 소모의 큰 비중을 차지함.\n\n2. 핵심 대안 조합\n- PIM(Processing-in-Memory): 메모리 내부에서 연산을 직접 수행해 데이터 이동 거리를 줄임.\n- 액침 냉각(Liquid Immersion Cooling): 비전도성 냉각액으로 서버 발열을 직접 흡수해 공랭 대비 냉각 전력을 절감함.\n\n3. 결론\n- 단일 반도체 소자 미세화뿐 아니라 시스템 구조와 열관리까지 함께 설계하는 관점이 지속 가능한 반도체 설계의 핵심임."
-      },
-      {
-        id: "att-wireless-lab",
-        projectId: "wireless-power-transfer",
-        createdAt: 1763424000000,
-        title: "무선 전력 전송 브레드보드 실험 노트",
-        date: "2026.11.18",
-        visibility: "private",
-        fileName: "사이언스플러스_무선전력전송_실험노트.txt",
-        fileExt: "TXT",
-        mimeType: "text/plain",
-        fileSize: 640,
-        textContent: "[사이언스플러스 물리팀 실험 노트]\n\n- 사용 부품: 2N2222A NPN 트랜지스터, 1kΩ 저항, 에나멜 동선 코일(송신/수신), 170홀 브레드보드, LED\n- 관찰 내용:\n  1) 송신 코일과 수신 코일의 중심축을 정확히 맞출 때 점등 밝기가 가장 안정적임.\n  2) 코일 간 거리가 2cm 이상 멀어지면 유도 기전력이 급격히 감소함.\n  3) 다음 실험에서는 권선 수와 공진 커패시터 추가에 따른 효율 변화를 비교해 볼 예정."
+      if (nextId !== currentActiveSection) {
+        setActiveSection(nextId);
       }
-    ];
+    }
+
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgressBar.style.transform = `scaleX(${ratio})`;
+    }
+
+    let scrollRafPending = false;
+    window.addEventListener("scroll", () => {
+      if (scrollRafPending) return;
+      scrollRafPending = true;
+      requestAnimationFrame(() => {
+        updateScrollProgress();
+        detectActiveSection();
+        scrollRafPending = false;
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      syncAllIndicators();
+      updateScrollProgress();
+      detectActiveSection();
+    });
+
+    function initRevealObserver() {
+      const items = Array.from(document.querySelectorAll(".reveal-item"));
+      const vh = window.innerHeight || 800;
+
+      // 처음 화면 아래에 있는 요소만 대기 상태로 전환해 빈 화면 원천 차단
+      const belowFold = items.filter((el) => el.getBoundingClientRect().top > vh * 0.96);
+      belowFold.forEach((el) => el.classList.add("reveal-pending"));
+
+      function revealIfVisible() {
+        const currentVh = window.innerHeight || 800;
+        belowFold.forEach((el) => {
+          if (!el.classList.contains("reveal-pending")) return;
+          if (el.getBoundingClientRect().top <= currentVh * 0.98) {
+            el.classList.remove("reveal-pending");
+            el.classList.add("is-visible");
+          }
+        });
+      }
+
+      if ("IntersectionObserver" in window && belowFold.length > 0) {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.remove("reveal-pending");
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01 }
+        );
+        belowFold.forEach((el) => observer.observe(el));
+      }
+
+      window.addEventListener("scroll", revealIfVisible, { passive: true });
+      setTimeout(revealIfVisible, 150);
+    }
+
+    function initScrollSpy() {
+      detectActiveSection();
+    }
 
     /* ========================================================================
-       DOM 참조 및 상태
+       7. 이메일 복사 & 소셜 링크 & 토스트 알림
        ======================================================================== */
-    const scrollProgressBar = document.getElementById("scrollProgressBar");
-    const floatingNav = document.getElementById("floatingNav");
-    const navIndicator = document.getElementById("navIndicator");
-    const filterBar = document.getElementById("filterBar");
-    const filterIndicator = document.getElementById("filterIndicator");
-    const skillsContainer = document.getElementById("skillsContainer");
-    const projectsGrid = document.getElementById("projectsGrid");
-    const filterButtons = document.querySelectorAll(".filter-chip");
-    const navLinks = document.querySelectorAll(".nav-link");
-    const sections = document.querySelectorAll("section[id], footer[id]");
-    const statProjectCount = document.getElementById("statProjectCount");
-    const statReportCount = document.getElementById("statReportCount");
+    function showToast(message) {
+      toastMessage.textContent = message;
+      softToast.classList.add("is-visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        softToast.classList.remove("is-visible");
+      }, 2600);
+    }
 
-    // 관리자 제어
-    const ownerToggleBtn = document.getElementById("ownerToggleBtn");
-    const ownerToggleLabel = document.getElementById("ownerToggleLabel");
-    const ownerBannerDrawer = document.getElementById("ownerBannerDrawer");
-    const exportBackupBtn = document.getElementById("exportBackupBtn");
-    const importBackupBtn = document.getElementById("importBackupBtn");
-    const importBackupInput = document.getElementById("importBackupInput");
+    function copyTextWithFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
 
-    // 프로젝트 상세 모달 + 인라인 보고서 첨부
-    const projectModal = document.getElementById("projectModal");
-    const detailSheet = document.getElementById("detailSheet");
-    const sheetHandle = document.getElementById("sheetHandle");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const modalCategory = document.getElementById("modalCategory");
-    const modalPeriod = document.getElementById("modalPeriod");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalSummary = document.getElementById("modalSummary");
-    const modalBackground = document.getElementById("modalBackground");
-    const modalExecution = document.getElementById("modalExecution");
-    const modalInsight = document.getElementById("modalInsight");
-    const modalTags = document.getElementById("modalTags");
-    const attachedFileList = document.getElementById("attachedFileList");
-    const toggleInlineUploadBtn = document.getElementById("toggleInlineUploadBtn");
-    const inlineUploadForm = document.getElementById("inlineUploadForm");
-    const uploadDropzone = document.getElementById("uploadDropzone");
-    const reportFileInput = document.getElementById("reportFileInput");
-    const selectedFilePill = document.getElementById("selectedFilePill");
-    const reportTitleInput = document.getElementById("reportTitleInput");
-    const visButtons = document.querySelectorAll(".vis-opt");
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (err) {
+        // 무시
+      }
+      document.body.removeChild(textarea);
+      return Promise.resolve();
+    }
 
-    // 첨부 보고서 미리보기 모달
-    const reportModal = document.getElementById("reportModal");
-    const reportSheet = document.getElementById("reportSheet");
-    const reportSheetHandle = document.getElementById("reportSheetHandle");
-    const closeReportModalBtn = document.getElementById("closeReportModalBtn");
-    const reportModalParent = document.getElementById("reportModalParent");
-    const reportModalDate = document.getElementById("reportModalDate");
-    const reportModalVis = document.getElementById("reportModalVis");
-    const reportModalTitle = document.getElementById("reportModalTitle");
-    const reportPreviewContainer = document.getElementById("reportPreviewContainer");
-    const downloadReportBtn = document.getElementById("downloadReportBtn");
-    const toggleReportVisBtn = document.getElementById("toggleReportVisBtn");
-    const deleteReportBtn = document.getElementById("deleteReportBtn");
+    let copyLabelTimer = null;
+    copyEmailBtn.addEventListener("click", () => {
+      const email = SITE_CONFIG.email || copyEmailBtn.dataset.email || "your.email@example.com";
+      copyTextWithFallback(email).then(() => {
+        showToast(`이메일(${email})이 복사되었습니다`);
+        const labelSpan = copyEmailBtn.querySelector("span");
+        if (labelSpan) {
+          labelSpan.textContent = "복사 완료!";
+          clearTimeout(copyLabelTimer);
+          copyLabelTimer = setTimeout(() => {
+            labelSpan.textContent = "이메일 복사";
+          }, 1800);
+        }
+      });
+    });
 
-    // PIN 잠금 해제 모달
-    const pinModal = document.getElementById("pinModal");
-    const closePinModalBtn = document.getElementById("closePinModalBtn");
-    const pinForm = document.getElementById("pinForm");
-    const pinInput = document.getElementById("pinInput");
-    const pinError = document.getElementById("pinError");
-
-    // 연락처 & 토스트
-    const copyEmailBtn = document.getElementById("copyEmailBtn");
-    const socialLinkButtons = document.querySelectorAll(".social-link-btn");
-    const softToast = document.getElementById("softToast");
-    const toastMessage = document.getElementById("toastMessage");
-
-    let activeFilter = "All";
-    let isOwnerUnlocked = false;
-    let openUploaderAfterPin = false;
-    let selectedVisibility = "private";
-    let pendingUploadFile = null;
-    let attachments = [...defaultAttachments];
-    let currentProjectId = null;
-    let currentReportId = null;
-    let toastTimer = null;
-
-    /* ========================================================================
-       IndexedDB 로컬 영구 저장소 (활동별 첨부 보고서 보관)
-       ======================================================================== */
-    const DB_NAME = "ParkYejunProjectAttachments";
-    const DB_STORE = "attachments";
-
-    function openVaultDB() {
-      return new Promise((resolve, reject) => {
-        if (!("indexedDB" in window)) {
-          reject(new Error("IndexedDB unavailable"));
+    socialLinkButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const label = btn.dataset.label || "링크";
+        const configuredUrl = label === "GitHub" ? SITE_CONFIG.githubUrl : SITE_CONFIG.socialUrl;
+        const url = (configuredUrl && configuredUrl !== "#") ? configuredUrl : btn.dataset.url;
+        if (!url || url === "#") {
+          showToast(`${label} 주소를 코드 상단 SITE_CONFIG에서 입력해 주세요`);
           return;
         }
-        try {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(DB_STORE)) {
-              db.createObjectStore(DB_STORE, { keyPath: "id" });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        } catch (err) {
-          reject(err);
-        }
+        window.open(url, "_blank", "noopener,noreferrer");
       });
-    }
+    });
 
-    async function loadAttachmentsFromStorage() {
-      try {
-        const db = await openVaultDB();
-        const saved = await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readonly");
-          const req = tx.objectStore(DB_STORE).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-        if (saved.length > 0) {
-          attachments = saved.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        } else {
-          await saveAllAttachmentsToStorage(defaultAttachments);
-          attachments = [...defaultAttachments];
-        }
-      } catch (err) {
-        attachments = [...defaultAttachments];
-      }
-      updateSummaryCounters();
-      renderProjects(activeFilter, false);
-    }
-
-    async function saveAttachmentToStorage(item) {
-      try {
-        const db = await openVaultDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readwrite");
-          tx.objectStore(DB_STORE).put(item);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (err) {
-        // 메모리 상태로 유지
-      }
-    }
-
-    async function saveAllAttachmentsToStorage(list) {
-      try {
-        const db = await openVaultDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readwrite");
-          const store = tx.objectStore(DB_STORE);
-          store.clear();
-          list.forEach((item) => store.put(item));
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (err) {
-        // 메모리 상태로 유지
-      }
-    }
-
-    async function deleteAttachmentFromStorage(id) {
-      try {
-        const db = await openVaultDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readwrite");
-          tx.objectStore(DB_STORE).delete(id);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (err) {
-        // 메모리 상태로 유지
-      }
-    }
-
-    /* ========================================================================
-       유틸리티 & 카운터
-       ======================================================================== */
-    function formatBytes(bytes) {
-      if (!bytes || bytes < 1024) return `${bytes || 0} B`;
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function getVisibleAttachmentsForProject(projectId) {
-      return attachments.filter((item) => {
-        if (item.projectId !== projectId) return false;
-        return isOwnerUnlocked || item.visibility === "public";
-      });
-    }
-
-    function updateSummaryCounters() {
-      statProjectCount.textContent = String(projects.length);
-      const visibleTotal = isOwnerUnlocked
-        ? attachments.length
-        : attachments.filter((a) => a.visibility === "public").length;
-      statReportCount.textContent = String(visibleTotal);
-
-      document.querySelectorAll(".filter-count").forEach((el) => {
-        const key = el.dataset.count;
-        const count = key === "All"
-          ? projects.length
-          : projects.filter((p) => p.category === key).length;
-        el.textContent = String(count);
-      });
-    }
-
-    /* ========================================================================
-       1. 스킬 칩 & 프로젝트 카드 렌더링
-       ======================================================================== */
-    function renderSkills() {
-      const fragment = document.createDocumentFragment();
-      skills.forEach((label) => {
-        const span = document.createElement("span");
-        span.className = "skill-pill";
-        span.textContent = label;
-        fragment.appendChild(span);
-      });
-      skillsContainer.appendChild(fragment);
-    }
-
-    function renderProjects(filter, animate = true) {
-      activeFilter = filter;
-      const filtered = filter === "All"
-        ? projects
-        : projects.filter((item) => item.category === filter);
-
-      projectsGrid.classList.remove("is-all", "is-filtered", "is-single");
-      if (filter === "All") {
-        projectsGrid.classList.add("is-all");
-      } else if (filtered.length === 1) {
-        projectsGrid.classList.add("is-single");
-      } else {
-        projectsGrid.classList.add("is-filtered");
-      }
-
-      projectsGrid.innerHTML = "";
+    /* 타임라인 렌더링 & 클릭/터치 시 원형 점 고정 점등 + 내용 박스 이동 */
+    function renderTimeline() {
+      const listEl = document.getElementById("timelineList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
       const fragment = document.createDocumentFragment();
 
-      filtered.forEach((project, idx) => {
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = animate ? "bento-card project-card is-entering" : "bento-card project-card";
-        if (animate) card.style.animationDelay = `${idx * 45}ms`;
-        card.dataset.projectId = project.id;
-        card.setAttribute("aria-label", `${project.title} 상세 보기`);
-
-        const indexNum = String(idx + 1).padStart(2, "0");
-        const tagsHtml = project.tags
-          .map((tag) => `<span class="tag-chip">${tag}</span>`)
-          .join("");
-
-        const attachedCount = getVisibleAttachmentsForProject(project.id).length;
-        const attachBadgeHtml = attachedCount > 0
-          ? `<span class="project-attachment-cue">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 2v6h6"></path>
-              </svg>
-              첨부 보고서 ${attachedCount}
-            </span>`
-          : "";
-
-        card.innerHTML = `
-          <div>
-            <div class="project-meta-top">
-              <div class="project-meta-left">
-                <span class="project-index">${indexNum}</span>
-                <span class="cat-label">${project.categoryLabel}</span>
-              </div>
-              <span class="project-period">${project.period}</span>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">${project.title}</h3>
-              <p class="project-summary">${project.summary}</p>
-              ${attachBadgeHtml}
+      timelineData.forEach((entry, idx) => {
+        const li = document.createElement("li");
+        li.className = idx === 0 ? "timeline-item is-active" : "timeline-item";
+        li.innerHTML = `
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-box">
+            <span class="timeline-date">${escapeHtml(entry.date)}</span>
+            <div class="timeline-content">
+              <h3 class="timeline-title">${escapeHtml(entry.title)}</h3>
+              <p class="timeline-desc">${escapeHtml(entry.desc)}</p>
             </div>
           </div>
-          <div class="project-footer">
-            <div class="tag-list">${tagsHtml}</div>
-            <span class="project-open-cue" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7M9 7h8v8"></path>
-              </svg>
-            </span>
-          </div>
         `;
-
-        card.addEventListener("click", () => openProjectModal(project.id));
-        fragment.appendChild(card);
-      });
-
-      projectsGrid.appendChild(fragment);
-    }
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextFilter = btn.dataset.filter;
-        if (nextFilter === activeFilter) return;
-
-        filterButtons.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-selected", String(active));
+        li.addEventListener("click", () => {
+          listEl.querySelectorAll(".timeline-item").forEach((el) => {
+            el.classList.toggle("is-active", el === li);
+          });
         });
-
-        moveIndicator(filterBar, filterIndicator, btn);
-        renderProjects(nextFilter, true);
+        fragment.appendChild(li);
       });
-    });
+
+      listEl.appendChild(fragment);
+    }
 
     /* ========================================================================
-       2. 관리자 모드 잠금/해제 & 백업
+       초기화 실행
        ======================================================================== */
-    function updateOwnerUI() {
-      ownerBannerDrawer.classList.toggle("is-open", isOwnerUnlocked);
-      ownerBannerDrawer.setAttribute("aria-hidden", String(!isOwnerUnlocked));
-      if (isOwnerUnlocked) {
-        ownerToggleBtn.className = "btn-pill btn-pill--sage btn-pill--sm";
-        ownerToggleLabel.textContent = "편집 잠그기";
-      } else {
-        ownerToggleBtn.className = "btn-pill btn-pill--subtle btn-pill--sm";
-        ownerToggleLabel.textContent = "나만 편집";
-        inlineUploadForm.classList.remove("is-open");
-      }
-      updateSummaryCounters();
-      renderProjects(activeFilter, false);
-      if (currentProjectId && projectModal.classList.contains("is-open")) {
-        renderProjectAttachments(currentProjectId);
-      }
+    renderSkills();
+    renderTimeline();
+    updateSummaryCounters();
+    renderProjects("All", false);
+    loadAttachmentsFromStorage();
+    initRevealObserver();
+    initScrollSpy();
+    requestAnimationFrame(() => {
+      syncAllIndicators();
+      updateScrollProgress();
+    });
+    window.addEventListener("load", syncAllIndicators);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAllIndicators);
     }
-
-    function openPinPrompt(afterUnlockOpenUploader = false) {
-      openUploaderAfterPin = afterUnlockOpenUploader;
-      pinInput.value = "";
-      pinError.textContent = "";
-      openOverlay(pinModal);
-      setTimeout(() => pinInput.focus(), 120);
-    }
-
-    ownerToggleBtn.addEventListener("click", () => {
-      if (isOwnerUnlocked) {
-        isOwnerUnlocked = false;
-        updateOwnerUI();
-        showToast("편집 모드가 잠겼습니다");
-      } else {
-        openPinPrompt(false);
-      }
-    });
-
-    pinForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (pinInput.value.trim() === OWNER_PASSCODE) {
-        isOwnerUnlocked = true;
-        closeOverlay(pinModal);
-        updateOwnerUI();
-        if (openUploaderAfterPin && projectModal.classList.contains("is-open")) {
-          inlineUploadForm.classList.add("is-open");
-        }
-        openUploaderAfterPin = false;
-        showToast("관리자 모드가 열렸습니다");
-      } else {
-        pinError.textContent = "비밀번호가 일치하지 않습니다. 다시 확인해 주세요.";
-        pinInput.select();
-      }
-    });
-
-    closePinModalBtn.addEventListener("click", () => closeOverlay(pinModal));
-    pinModal.addEventListener("click", (e) => {
-      if (e.target === pinModal) closeOverlay(pinModal);
-    });
-
-    // 백업 내보내기 / 불러오기
-    exportBackupBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(attachments, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "park_yejun_project_reports_backup.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("첨부 보고서 백업 파일이 다운로드되었습니다");
-    });
-
-    importBackupBtn.addEventListener("click", () => importBackupInput.click());
-    importBackupInput.addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const raw = await readFileAsText(file);
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error("Invalid backup");
-        attachments = parsed;
-        await saveAllAttachmentsToStorage(attachments);
-        updateOwnerUI();
-        showToast(`백업에서 ${attachments.length}개의 보고서를 불러왔습니다`);
-      } catch (err) {
-        showToast("올바른 JSON 백업 파일이 아닙니다");
-      } finally {
-        importBackupInput.value = "";
-      }
-    });
-
-    /* ========================================================================
-       3. 프로젝트 상세 모달 & 활동별 첨부 보고서 렌더링 / 업로드
-       ======================================================================== */
-    function openProjectModal(projectId) {
-      const project = projects.find((p) => p.id === projectId);
-      if (!project) return;
-
-      currentProjectId = projectId;
-      modalCategory.textContent = project.categoryLabel;
-      modalPeriod.textContent = project.period;
-      modalTitle.textContent = project.title;
-      modalSummary.textContent = project.summary;
-      modalBackground.textContent = project.details.background;
-      modalExecution.textContent = project.details.execution;
-      modalInsight.textContent = project.details.insight;
-      modalTags.innerHTML = project.tags
-        .map((tag) => `<span class="tag-chip">${tag}</span>`)
-        .join("");
-
-      inlineUploadForm.classList.remove("is-open");
-      resetInlineUploadForm();
-      renderProjectAttachments(projectId);
-
-      detailSheet.style.transform = "";
-      openOverlay(projectModal);
-      closeModalBtn.focus();
-    }
-
-    function renderProjectAttachments(projectId) {
-      const list = getVisibleAttachmentsForProject(projectId);
-      attachedFileList.innerHTML = "";
-
-      if (list.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "attached-empty";
-        empty.textContent = isOwnerUnlocked
-          ? "아직 이 활동에 첨부된 보고서가 없습니다. 위의 '+ 보고서 추가'를 눌러 파일을 올려 보세요."
-          : "공개된 첨부 보고서가 없습니다.";
-        attachedFileList.appendChild(empty);
-        return;
-      }
-
-      const fragment = document.createDocumentFragment();
-      list.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "attached-file-row";
-
-        const visClass = item.visibility === "private" ? "privacy-pill--private" : "privacy-pill--public";
-        const visLabel = item.visibility === "private" ? "나만 보기" : "공개";
-
-        row.innerHTML = `
-          <button type="button" class="attached-file-main" aria-label="${escapeHtml(item.title)} 미리보기">
-            <span class="file-ext-badge">${escapeHtml(item.fileExt || "FILE")}</span>
-            <span class="attached-file-info">
-              <span class="attached-file-name">${escapeHtml(item.title)}</span>
-              <span class="attached-file-meta">${escapeHtml(item.date)} · ${formatBytes(item.fileSize)}</span>
-            </span>
-          </button>
-          <span class="privacy-pill ${visClass}">${visLabel}</span>
-        `;
-
-        row.querySelector(".attached-file-main").addEventListener("click", () => openReportModal(item.id));
-        fragment.appendChild(row);
-      });
-
-      attachedFileList.appendChild(fragment);
-    }
-
-    toggleInlineUploadBtn.addEventListener("click", () => {
-      if (!isOwnerUnlocked) {
-        openPinPrompt(true);
-        return;
-      }
-      inlineUploadForm.classList.toggle("is-open");
-    });
-
-    function resetInlineUploadForm() {
-      inlineUploadForm.reset();
-      pendingUploadFile = null;
-      selectedFilePill.classList.remove("is-visible");
-      selectedFilePill.textContent = "";
-    }
-
-    function handleSelectedFile(file) {
-      if (!file) return;
-      if (file.size > 10 * 1024 * 1024) {
-        showToast("10MB 이하의 파일만 첨부할 수 있습니다");
-        return;
-      }
-      pendingUploadFile = file;
-      selectedFilePill.textContent = `${file.name} (${formatBytes(file.size)})`;
-      selectedFilePill.classList.add("is-visible");
-      if (!reportTitleInput.value.trim()) {
-        reportTitleInput.value = file.name.replace(/\.[^/.]+$/, "");
-      }
-    }
-
-    reportFileInput.addEventListener("change", (e) => handleSelectedFile(e.target.files[0]));
-
-    uploadDropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      uploadDropzone.classList.add("is-dragover");
-    });
-
-    uploadDropzone.addEventListener("dragleave", () => {
-      uploadDropzone.classList.remove("is-dragover");
-    });
-
-    uploadDropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      uploadDropzone.classList.remove("is-dragover");
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleSelectedFile(e.dataTransfer.files[0]);
-      }
-    });
-
-    visButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedVisibility = btn.dataset.vis;
-        visButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-      });
-    });
-
-    function readFileAsDataURL(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function readFileAsText(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsText(file, "utf-8");
-      });
-    }
-
-    inlineUploadForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentProjectId) return;
-      if (!pendingUploadFile) {
-        showToast("첨부할 파일을 먼저 선택해 주세요");
-        return;
-      }
-      const title = reportTitleInput.value.trim();
-      if (!title) {
-        showToast("파일 표시 제목을 입력해 주세요");
-        reportTitleInput.focus();
-        return;
-      }
-
-      const file = pendingUploadFile;
-      const extMatch = file.name.split(".");
-      const fileExt = extMatch.length > 1 ? extMatch.pop().toUpperCase() : "FILE";
-      const isTextLike = file.type.startsWith("text/") || ["TXT", "MD"].includes(fileExt);
-
-      try {
-        const dataUrl = await readFileAsDataURL(file);
-        const textContent = isTextLike ? await readFileAsText(file) : null;
-        const now = new Date();
-        const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
-
-        const newItem = {
-          id: `att-${Date.now()}`,
-          projectId: currentProjectId,
-          createdAt: Date.now(),
-          title,
-          date: dateStr,
-          visibility: selectedVisibility,
-          fileName: file.name,
-          fileExt,
-          mimeType: file.type || "application/octet-stream",
-          fileSize: file.size,
-          dataUrl,
-          textContent
-        };
-
-        attachments.unshift(newItem);
-        await saveAttachmentToStorage(newItem);
-        resetInlineUploadForm();
-        inlineUploadForm.classList.remove("is-open");
-        renderProjectAttachments(currentProjectId);
-        updateSummaryCounters();
-        renderProjects(activeFilter, false);
-        showToast("이 활동에 보고서가 첨부되었습니다");
-      } catch (err) {
-        showToast("파일을 읽는 중 문제가 발생했습니다");
-      }
-    });
-
-    /* ========================================================================
-       4. 첨부 보고서 미리보기 / 다운로드 / 공개 전환 / 삭제 모달
-       ======================================================================== */
-    function openReportModal(reportId) {
-      const item = attachments.find((a) => a.id === reportId);
-      if (!item) return;
-
-      currentReportId = reportId;
-      const parentProject = projects.find((p) => p.id === item.projectId);
-      reportModalParent.textContent = parentProject ? parentProject.title : "첨부 보고서";
-      reportModalDate.textContent = `${item.date} · ${formatBytes(item.fileSize)}`;
-      reportModalVis.className = `privacy-pill ${item.visibility === "private" ? "privacy-pill--private" : "privacy-pill--public"}`;
-      reportModalVis.textContent = item.visibility === "private" ? "나만 보기" : "공개";
-      reportModalTitle.textContent = item.title;
-
-      reportPreviewContainer.innerHTML = "";
-      if (item.textContent) {
-        const pre = document.createElement("div");
-        pre.className = "report-preview-text";
-        pre.textContent = item.textContent;
-        reportPreviewContainer.appendChild(pre);
-      } else if (item.dataUrl && item.mimeType && item.mimeType.startsWith("image/")) {
-        const img = document.createElement("img");
-        img.className = "report-preview-img";
-        img.src = item.dataUrl;
-        img.alt = item.title;
-        reportPreviewContainer.appendChild(img);
-      } else if (item.dataUrl && item.mimeType === "application/pdf") {
-        const frame = document.createElement("iframe");
-        frame.className = "report-preview-pdf";
-        frame.src = item.dataUrl;
-        frame.title = item.title;
-        reportPreviewContainer.appendChild(frame);
-      } else {
-        const box = document.createElement("div");
-        box.className = "report-preview-fallback";
-        box.textContent = `${item.fileName} (${item.fileExt}) 파일은 브라우저 내 미리보기를 지원하지 않습니다. 아래 '파일 다운로드' 버튼으로 내려받아 열어 보실 수 있습니다.`;
-        reportPreviewContainer.appendChild(box);
-      }
-
-      toggleReportVisBtn.style.display = isOwnerUnlocked ? "inline-flex" : "none";
-      toggleReportVisBtn.textCont
+  </script>
+</body>
+</html>
