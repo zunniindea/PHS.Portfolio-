@@ -7,7 +7,10 @@
   <title>박예준 — 반도체와 회로, 웹의 기록</title>
   <meta name="description" content="저전력 반도체 아키텍처와 하드웨어 실험, 웹 작업과 보고서를 차분히 기록하는 박예준의 포트폴리오" />
 
-  <!-- SUIT(수트체) 웹폰트 CDN: 부드럽고 동글동글한 무드 -->
+  <!-- 영문·숫자용 Plus Jakarta Sans & JetBrains Mono + 한글용 SUIT(수트체) 조합 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css" />
 
   <style>
@@ -16,59 +19,56 @@
        아래 :root 값만 조절해도 사이트 전체의 색감과 호흡을 부드럽게 바꿀 수 있습니다.
        ========================================================================== */
     :root {
-      /* 깊이감 있는 웜 스톤 차콜 배경 & 반투명 스모크드 글래스(Frosted Glass) 질감 */
-      --bg-base: #121213;
-      --card-surface: rgba(34, 35, 38, 0.62);
-      --card-surface-hover: rgba(42, 43, 47, 0.72);
-      --card-surface-soft: rgba(255, 255, 255, 0.055);
-      --card-edge: rgba(255, 255, 255, 0.095);
+      /* 깊이감 있는 딥 나이트 베이스 & 얇고 정교한 반투명 글래스 */
+      --bg-base: #090C12;
+      --card-surface: rgba(16, 20, 30, 0.36);
+      --card-surface-hover: rgba(22, 27, 40, 0.44);
+      --card-surface-soft: rgba(255, 255, 255, 0.05);
+      --card-edge: rgba(255, 255, 255, 0.09);
       --card-edge-hover: rgba(255, 255, 255, 0.16);
       --glass-rim-top: rgba(255, 255, 255, 0.14);
-      --glass-rim-bottom: rgba(0, 0, 0, 0.44);
-      --nav-surface: rgba(28, 29, 32, 0.68);
+      --glass-rim-bottom: rgba(0, 0, 0, 0.22);
+      --nav-surface: rgba(16, 20, 30, 0.54);
 
-      /* 눈이 편안한 따뜻한 오프화이트 & 차분한 스톤 그레이 */
-      --text-primary: #ECE8E0;
-      --text-secondary: #A19E97;
-      --text-muted: #75726C;
+      /* 맑고 세련된 모노크롬 텍스트 */
+      --text-primary: #F3F5F9;
+      --text-secondary: rgba(226, 232, 244, 0.68);
+      --text-muted: rgba(196, 206, 224, 0.48);
 
-      /* 인공적이지 않은 차분한 뮤트 슬레이트 포인트 (뮤트 세이지 #9DB5A8 도 잘 어울림) */
-      --accent: #95A7C2;
-      --accent-hover: #A5B5CE;
-      --accent-soft: rgba(149, 167, 194, 0.12);
-      --accent-soft-strong: rgba(149, 167, 194, 0.2);
-      --accent-ink: #161615;
+      /* 전경 UI는 절제된 실버·아이스 포인트 (색감은 움직이는 배경이 담당) */
+      --accent: #9EC0F5;
+      --accent-hover: #B6D0FA;
+      --accent-soft: rgba(255, 255, 255, 0.075);
+      --accent-soft-strong: rgba(255, 255, 255, 0.13);
+      --accent-ink: #0B101A;
 
-      /* 상태용 보조 톤 */
-      --sage: #9DB5A8;
-      --sage-soft: rgba(157, 181, 168, 0.14);
-      --danger: #D18B8B;
-      --danger-soft: rgba(209, 139, 139, 0.14);
+      --teal: #8CD6CC;
+      --teal-soft: rgba(140, 214, 204, 0.12);
+      --violet: #C2B2F5;
+      --violet-soft: rgba(194, 178, 245, 0.12);
+      --sage: #8ED4B8;
+      --sage-soft: rgba(142, 212, 184, 0.13);
+      --danger: #E09292;
+      --danger-soft: rgba(224, 146, 146, 0.14);
 
-      /* 다층 입체 그림자 & 유리 두께감 베벨 */
-      --shadow-card: 0 22px 46px -14px rgba(0, 0, 0, 0.54),
-                     0 6px 16px -4px rgba(0, 0, 0, 0.34),
-                     inset 0 1px 0 var(--glass-rim-top),
-                     inset 0 -1px 0 var(--glass-rim-bottom);
-      --shadow-card-hover: 0 28px 56px -14px rgba(0, 0, 0, 0.62),
-                           0 10px 22px -6px rgba(0, 0, 0, 0.38),
-                           inset 0 1px 0 rgba(255, 255, 255, 0.2),
-                           inset 0 -1px 0 rgba(0, 0, 0, 0.48);
-      --shadow-floating: 0 18px 42px -8px rgba(0, 0, 0, 0.56),
-                         0 4px 12px rgba(0, 0, 0, 0.34),
-                         inset 0 1px 0 rgba(255, 255, 255, 0.16),
-                         inset 0 -1px 0 rgba(0, 0, 0, 0.42);
+      /* 가볍고 자연스럽게 떠 있는 얇은 유리 그림자 */
+      --shadow-card: 0 14px 40px -14px rgba(0, 0, 0, 0.46),
+                     inset 0 1px 0 var(--glass-rim-top);
+      --shadow-card-hover: 0 18px 46px -14px rgba(0, 0, 0, 0.52),
+                           inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      --shadow-floating: 0 12px 32px -8px rgba(0, 0, 0, 0.52),
+                         inset 0 1px 0 rgba(255, 255, 255, 0.16);
 
-      /* 둥글기 (부드러운 Squircle & Pill) */
-      --radius-card: 30px;
-      --radius-card-mobile: 26px;
-      --radius-inner: 20px;
+      /* 슬림하고 정교한 비율의 모서리 둥글기 */
+      --radius-card: 24px;
+      --radius-card-mobile: 22px;
+      --radius-inner: 14px;
       --radius-pill: 9999px;
 
-      /* 여유로운 레이아웃 간격 & 실키한 모션 커브 */
-      --max-width: 1180px;
-      --grid-gap: 22px;
-      --card-padding: 34px;
+      /* 깔끔하고 가벼운 레이아웃 밀도 */
+      --max-width: 1120px;
+      --grid-gap: 16px;
+      --card-padding: 26px;
       --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
       --duration-soft: 0.48s;
     }
@@ -86,7 +86,8 @@
       scroll-behavior: smooth;
       background-color: var(--bg-base);
       color: var(--text-primary);
-      font-family: "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-family: "Plus Jakarta Sans", "SUIT", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      font-feature-settings: "ss01" on, "cv01" on;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: clip;
@@ -97,13 +98,10 @@
       position: relative;
       min-height: 100vh;
       background-color: var(--bg-base);
-      background-image:
-        radial-gradient(62% 46% at 14% 6%, rgba(154, 174, 206, 0.11) 0%, transparent 66%),
-        radial-gradient(54% 44% at 88% 22%, rgba(226, 214, 196, 0.075) 0%, transparent 64%),
-        radial-gradient(58% 48% at 52% 92%, rgba(132, 152, 184, 0.07) 0%, transparent 68%);
-      background-attachment: fixed;
+      background-image: none;
       color: var(--text-primary);
-      line-height: 1.65;
+      line-height: 1.72;
+      letter-spacing: -0.018em;
       word-break: keep-all;
       overflow-wrap: break-word;
       overflow-x: clip;
@@ -114,6 +112,89 @@
 
     body.modal-open {
       overflow: hidden;
+    }
+
+    /* 은은하게 천천히 흐르는 소프트 블러 배경 (유리 카드 너머로 자연스럽게 비침) */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(84px);
+      will-change: transform;
+      mix-blend-mode: screen;
+    }
+
+    .ambient-orb--1 {
+      width: min(64vw, 680px);
+      height: min(64vw, 680px);
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(56, 122, 242, 0.42) 0%, rgba(56, 122, 242, 0) 68%);
+      animation: meshFlow1 16s ease-in-out infinite;
+    }
+
+    .ambient-orb--2 {
+      width: min(58vw, 620px);
+      height: min(58vw, 620px);
+      top: 10%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(38, 186, 188, 0.34) 0%, rgba(38, 186, 188, 0) 68%);
+      animation: meshFlow2 19s ease-in-out infinite;
+    }
+
+    .ambient-orb--3 {
+      width: min(60vw, 640px);
+      height: min(60vw, 640px);
+      bottom: -8%;
+      left: 6%;
+      background: radial-gradient(circle, rgba(132, 92, 238, 0.36) 0%, rgba(132, 92, 238, 0) 68%);
+      animation: meshFlow3 18s ease-in-out infinite;
+    }
+
+    .ambient-orb--4 {
+      width: min(52vw, 560px);
+      height: min(52vw, 560px);
+      bottom: -10%;
+      right: 0%;
+      background: radial-gradient(circle, rgba(226, 118, 152, 0.28) 0%, rgba(226, 118, 152, 0) 68%);
+      animation: meshFlow4 21s ease-in-out infinite;
+    }
+
+    @keyframes meshFlow1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33%      { transform: translate3d(18vw, 12vh, 0) scale(1.12); }
+      66%      { transform: translate3d(8vw, 22vh, 0) scale(0.95); }
+    }
+
+    @keyframes meshFlow2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33%      { transform: translate3d(-18vw, 14vh, 0) scale(0.94); }
+      66%      { transform: translate3d(-10vw, -8vh, 0) scale(1.1); }
+    }
+
+    @keyframes meshFlow3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33%      { transform: translate3d(16vw, -16vh, 0) scale(1.08); }
+      66%      { transform: translate3d(-8vw, -10vh, 0) scale(0.96); }
+    }
+
+    @keyframes meshFlow4 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33%      { transform: translate3d(-16vw, -14vh, 0) scale(1.1); }
+      66%      { transform: translate3d(-6vw, 6vh, 0) scale(0.95); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb {
+        animation: none;
+      }
     }
 
     a {
@@ -176,10 +257,11 @@
       gap: 4px;
       padding: 6px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(40, 41, 45, 0.74) 0%, rgba(24, 25, 28, 0.78) 100%);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(16, 20, 30, 0.52);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-top-color: rgba(255, 255, 255, 0.18);
       box-shadow: var(--shadow-floating);
       max-width: calc(100vw - 24px);
     }
@@ -326,40 +408,36 @@
     }
 
     /* ==========================================================================
-       부드러운 입체 글래스(Smoked Glass) 벤토 카드 공통 스타일
+       뒷배경이 은은하게 비치는 입체 글래스 벤토 카드 (큰 외곽 틀은 고정 유지)
        ========================================================================== */
     .bento-card {
       position: relative;
       background: linear-gradient(
-        155deg,
-        rgba(46, 47, 51, 0.6) 0%,
-        rgba(28, 29, 32, 0.72) 56%,
-        rgba(22, 23, 25, 0.8) 100%
+        150deg,
+        rgba(255, 255, 255, 0.065) 0%,
+        rgba(18, 22, 34, 0.34) 45%,
+        rgba(12, 16, 24, 0.44) 100%
       );
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid var(--card-edge);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-top-color: rgba(255, 255, 255, 0.14);
       border-radius: var(--radius-card);
       padding: var(--card-padding);
       box-shadow: var(--shadow-card);
-      transition: background var(--duration-soft) var(--ease-soft),
-                  border-color var(--duration-soft) var(--ease-soft),
-                  transform var(--duration-soft) var(--ease-soft),
+      transition: border-color var(--duration-soft) var(--ease-soft),
                   box-shadow var(--duration-soft) var(--ease-soft);
     }
 
-    @media (hover: hover) and (pointer: fine) {
-      .bento-card:hover {
-        background: linear-gradient(
-          155deg,
-          rgba(54, 55, 60, 0.68) 0%,
-          rgba(33, 34, 38, 0.78) 56%,
-          rgba(25, 26, 29, 0.84) 100%
-        );
-        border-color: var(--card-edge-hover);
-        box-shadow: var(--shadow-card-hover);
-        transform: translateY(-4px);
-      }
+    /* 내부 블록 터치/클릭 시 살짝 커졌다 작아지는 부드러운 탄성 피드백 */
+    @keyframes softBlockPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.024); }
+      100% { transform: scale(1); }
+    }
+
+    .is-tapped {
+      animation: softBlockPop 0.46s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* 스크롤 순차 등장 (기본 visible 유지: 어떤 브라우저에서도 빈 화면 방지) */
@@ -394,7 +472,7 @@
     .hero-bento {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      grid-auto-rows: minmax(186px, auto);
+      grid-auto-rows: auto;
       gap: var(--grid-gap);
     }
 
@@ -404,13 +482,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 28px;
+      gap: 24px;
     }
 
     .school-caption {
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      color: var(--accent);
+      color: rgba(214, 226, 248, 0.72);
       letter-spacing: -0.01em;
     }
 
@@ -422,34 +500,37 @@
     }
 
     .hero-name {
-      font-size: clamp(1.95rem, 3vw, 2.48rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-size: clamp(1.82rem, 2.7vw, 2.28rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
       line-height: 1.2;
       color: var(--text-primary);
     }
 
     .hero-name-en {
-      font-weight: 500;
-      font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 400;
+      font-size: clamp(0.98rem, 1.35vw, 1.1rem);
       color: var(--text-muted);
       letter-spacing: -0.01em;
-      margin-left: 8px;
+      margin-left: 9px;
       display: inline-block;
     }
 
     .hero-headline {
-      font-size: clamp(1.04rem, 1.3vw, 1.15rem);
+      font-size: clamp(1rem, 1.25vw, 1.1rem);
       font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.55;
-      color: var(--text-primary);
+      letter-spacing: -0.024em;
+      line-height: 1.6;
+      color: rgba(243, 245, 249, 0.92);
     }
 
     .hero-subcopy {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
+      font-weight: 400;
       color: var(--text-secondary);
-      line-height: 1.7;
+      letter-spacing: -0.016em;
+      line-height: 1.74;
     }
 
     .hero-bottom-bar {
@@ -473,11 +554,12 @@
     }
 
     .hero-stat-value {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-family: "Plus Jakarta Sans", "SUIT", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
       color: var(--text-primary);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
 
     .hero-stat-label {
@@ -495,14 +577,14 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 21px;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 18px;
       border-radius: var(--radius-pill);
-      font-size: 0.89rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      transition: background-color var(--duration-soft) var(--ease-soft),
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      transition: background var(--duration-soft) var(--ease-soft),
                   color var(--duration-soft) var(--ease-soft),
                   border-color var(--duration-soft) var(--ease-soft),
                   transform 0.3s var(--ease-soft);
@@ -513,24 +595,21 @@
       transform: scale(0.97);
     }
 
-    /* 은은한 입체감이 살아있는 프로스티드 글래스 버튼 */
+    /* 얇고 정교한 프로스티드 화이트 글래스 버튼 */
     .btn-pill--primary {
-      background: linear-gradient(180deg, rgba(244, 240, 232, 0.96) 0%, rgba(224, 219, 209, 0.9) 100%);
-      color: #161615;
-      border: 1px solid rgba(255, 255, 255, 0.48);
-      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.45),
-                  0 2px 6px rgba(0, 0, 0, 0.24),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.78),
-                  inset 0 -1.5px 0 rgba(0, 0, 0, 0.14);
+      background: rgba(242, 246, 252, 0.92);
+      color: #0B101A;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.36),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .btn-pill--primary:hover {
-      background: linear-gradient(180deg, rgba(250, 247, 241, 0.98) 0%, rgba(232, 227, 218, 0.94) 100%);
-      box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.52),
-                  0 4px 10px rgba(0, 0, 0, 0.28),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.88),
-                  inset 0 -1.5px 0 rgba(0, 0, 0, 0.14);
-      transform: translateY(-2px);
+      background: rgba(250, 252, 255, 0.98);
+      box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.42),
+                  inset 0 1px 0 rgba(255, 255, 255, 1);
+      transform: scale(1.02);
     }
 
     .btn-pill--primary:active {
@@ -538,23 +617,19 @@
     }
 
     .btn-pill--subtle {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.035) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: var(--text-primary);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.36),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.14),
-                  inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-top-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 14px -6px rgba(0, 0, 0, 0.32);
     }
 
     .btn-pill--subtle:hover {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.055) 100%);
-      border-color: var(--card-edge-hover);
-      box-shadow: 0 10px 22px -4px rgba(0, 0, 0, 0.42),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.2),
-                  inset 0 -1px 0 rgba(0, 0, 0, 0.34);
-      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.095);
+      border-color: rgba(255, 255, 255, 0.18);
+      transform: scale(1.02);
     }
 
     .btn-pill--sage {
@@ -574,35 +649,44 @@
       font-size: 0.82rem;
     }
 
-    /* 현재 집중 분야(Now) 타일 (1x1) */
+    /* 현재 집중 분야(Now) 타일 (1x1) — 상단 정렬로 어색한 빈 공간 제거 */
     .tile-now {
       grid-column: span 1;
       grid-row: span 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .tile-now > div {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .tile-eyebrow {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
       letter-spacing: -0.01em;
     }
 
     .now-text {
-      font-size: 0.95rem;
+      font-size: 0.91rem;
       font-weight: 500;
-      line-height: 1.65;
+      line-height: 1.62;
       color: var(--text-primary);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
 
     .now-note {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: auto;
+      padding-top: 14px;
+      line-height: 1.5;
     }
 
     /* 관심 분야 키워드 타일 (1x1) */
@@ -611,9 +695,9 @@
       grid-row: span 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 28px;
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 24px;
     }
 
     .identity-list {
@@ -625,22 +709,25 @@
     .identity-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.02) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.28),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: background var(--duration-soft) var(--ease-soft),
-                  border-color var(--duration-soft) var(--ease-soft),
-                  transform var(--duration-soft) var(--ease-soft);
+      gap: 11px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-top-color: rgba(255, 255, 255, 0.13);
+      box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.32s var(--ease-soft),
+                  border-color 0.32s var(--ease-soft),
+                  transform 0.32s var(--ease-soft);
     }
 
     .identity-row:hover {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.035) 100%);
-      border-color: rgba(255, 255, 255, 0.12);
-      transform: translateX(4px);
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: scale(1.02);
     }
 
     .identity-icon {
@@ -687,8 +774,9 @@
       grid-row: span 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      justify-content: flex-start;
+      gap: 14px;
+      padding: 22px 24px;
     }
 
     .skills-wrap {
@@ -700,27 +788,29 @@
     .skill-pill {
       display: inline-flex;
       align-items: center;
-      padding: 8px 15px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 4px 10px -3px rgba(0, 0, 0, 0.28),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.11);
-      font-size: 0.83rem;
+      border-top-color: rgba(255, 255, 255, 0.13);
+      font-size: 0.78rem;
       font-weight: 500;
-      color: var(--text-secondary);
+      color: rgba(226, 232, 244, 0.78);
       letter-spacing: -0.01em;
-      transition: background var(--duration-soft) var(--ease-soft),
-                  border-color var(--duration-soft) var(--ease-soft),
-                  color var(--duration-soft) var(--ease-soft),
-                  transform 0.35s var(--ease-soft);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.3s var(--ease-soft),
+                  border-color 0.3s var(--ease-soft),
+                  color 0.3s var(--ease-soft),
+                  transform 0.3s var(--ease-soft);
     }
 
     .skill-pill:hover {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border-color: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
       color: var(--text-primary);
-      transform: translateY(-2px);
+      transform: scale(1.035);
     }
 
     /* ==========================================================================
@@ -738,30 +828,27 @@
       position: relative;
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 3px;
       align-items: center;
-      padding: 5px;
+      padding: 4px;
       border-radius: var(--radius-pill);
-      background: rgba(22, 23, 26, 0.72);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45),
-                  inset 0 2px 6px rgba(0, 0, 0, 0.36),
-                  inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+      background: rgba(16, 20, 30, 0.46);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-top-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.4);
     }
 
     .filter-indicator {
       position: absolute;
-      top: 5px;
+      top: 4px;
       left: 0;
-      height: calc(100% - 10px);
+      height: calc(100% - 8px);
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.075) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.22),
-                  inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       pointer-events: none;
       z-index: 0;
       opacity: 0;
@@ -777,10 +864,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
-      padding: 7px 16px;
+      min-height: 34px;
+      padding: 6px 14px;
       border-radius: var(--radius-pill);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 500;
       letter-spacing: -0.01em;
       color: var(--text-secondary);
@@ -847,8 +934,10 @@
       flex-wrap: wrap;
       padding: 16px 22px;
       border-radius: 22px;
-      background-color: #1E2025;
-      border: 1px solid rgba(157, 181, 168, 0.24);
+      background: rgba(16, 22, 32, 0.48);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(142, 212, 184, 0.22);
     }
 
     .owner-banner-copy {
@@ -881,19 +970,14 @@
     }
 
     .project-card {
-      grid-column: span 2;
+      grid-column: span 3;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 20px;
       cursor: pointer;
       text-align: left;
       width: 100%;
-    }
-
-    .projects-grid.is-all .project-card:nth-child(1),
-    .projects-grid.is-all .project-card:nth-child(2) {
-      grid-column: span 3;
     }
 
     .projects-grid.is-filtered .project-card {
@@ -906,13 +990,19 @@
 
     @media (hover: hover) and (pointer: fine) {
       .project-card:hover {
-        transform: translateY(-5px);
+        border-color: var(--card-edge-hover);
+        box-shadow: var(--shadow-card-hover);
+        transform: scale(1.014);
       }
     }
 
     .project-card:active {
-      transform: scale(0.975);
+      transform: scale(0.985);
     }
+
+    /* 카테고리별 은은한 색감 구분 */
+    .cat-label[data-cat="Hardware"] { color: var(--teal); }
+    .cat-label[data-cat="Web"] { color: var(--violet); }
 
     .project-card.is-entering {
       animation: cardFadeIn 0.56s var(--ease-soft) both;
@@ -944,10 +1034,12 @@
     }
 
     .project-index {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
     }
 
     .cat-label {
@@ -958,10 +1050,12 @@
     }
 
     .project-period {
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      font-weight: 400;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
 
     .project-body {
@@ -1092,9 +1186,10 @@
 
     .timeline-item:hover .timeline-box,
     .timeline-item.is-active .timeline-box {
-      background-color: rgba(255, 255, 255, 0.038);
-      border-color: rgba(142, 164, 200, 0.22);
-      transform: translateX(6px);
+      background: linear-gradient(145deg, rgba(140, 184, 255, 0.095) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(140, 184, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform: translateX(4px) scale(1.012);
     }
 
     .timeline-dot {
@@ -1104,8 +1199,8 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background-color: var(--card-surface);
-      border: 2px solid var(--text-muted);
+      background-color: #131824;
+      border: 2px solid rgba(196, 206, 224, 0.45);
       box-shadow: 0 0 0 0 rgba(142, 164, 200, 0);
       transition: border-color var(--duration-soft) var(--ease-soft),
                   background-color var(--duration-soft) var(--ease-soft),
@@ -1122,11 +1217,13 @@
     }
 
     .timeline-date {
-      font-size: 0.84rem;
-      font-weight: 500;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.77rem;
+      font-weight: 400;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
-      padding-top: 2px;
+      letter-spacing: -0.01em;
+      padding-top: 3px;
     }
 
     .timeline-content {
@@ -1220,14 +1317,14 @@
       max-height: min(88vh, 820px);
       display: flex;
       flex-direction: column;
-      background: linear-gradient(160deg, rgba(40, 41, 46, 0.86) 0%, rgba(23, 24, 27, 0.92) 100%);
-      backdrop-filter: blur(28px) saturate(145%);
-      -webkit-backdrop-filter: blur(28px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 30px;
-      box-shadow: 0 32px 80px -12px rgba(0, 0, 0, 0.72),
-                  inset 0 1px 0 rgba(255, 255, 255, 0.16),
-                  inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      background: linear-gradient(155deg, rgba(24, 30, 44, 0.82) 0%, rgba(14, 18, 28, 0.90) 100%);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top-color: rgba(255, 255, 255, 0.2);
+      border-radius: 26px;
+      box-shadow: 0 28px 72px -12px rgba(0, 0, 0, 0.68),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.16);
       overflow: hidden;
       transform: translateY(26px) scale(0.955);
       opacity: 0;
@@ -1324,18 +1421,20 @@
     }
 
     .detail-summary-box {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--text-primary);
-      line-height: 1.7;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background-color: var(--accent-soft);
+      line-height: 1.72;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: rgba(158, 192, 245, 0.09);
+      border: 1px solid rgba(158, 192, 245, 0.16);
     }
 
     .detail-section-card {
-      padding: 18px 20px;
-      border-radius: 20px;
-      background-color: rgba(255, 255, 255, 0.025);
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.065);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1695,10 +1794,11 @@
       gap: 10px;
       padding: 12px 20px;
       border-radius: var(--radius-pill);
-      background: linear-gradient(180deg, rgba(44, 46, 52, 0.86) 0%, rgba(28, 29, 34, 0.9) 100%);
-      backdrop-filter: blur(20px) saturate(145%);
-      -webkit-backdrop-filter: blur(20px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(18, 23, 35, 0.78);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      border-top-color: rgba(255, 255, 255, 0.22);
       box-shadow: var(--shadow-floating);
       color: var(--text-primary);
       font-size: 0.88rem;
@@ -1773,7 +1873,7 @@
     @media (max-width: 767px) {
       body {
         padding-top: 28px;
-        padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
       }
 
       .page-shell {
@@ -1843,34 +1943,32 @@
                     inset 0 1px 0 rgba(255, 255, 255, 0.2);
       }
 
-      /* 모바일 하단 고정 도크 (밑이 뜨거나 글자가 비치지 않도록 하단 밀착) */
+      /* 모바일 하단 인스타 스타일 슬림 플로팅 글래스 필 도크 */
       .floating-nav {
         top: auto;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        transform: none;
-        width: 100%;
-        max-width: 100%;
-        border-radius: 24px 24px 0 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
-        padding: 8px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-        gap: 4px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: min(272px, calc(100vw - 48px));
+        max-width: 272px;
+        border-radius: var(--radius-pill);
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-top-color: rgba(255, 255, 255, 0.2);
+        padding: 4px 5px;
+        gap: 2px;
         justify-content: space-between;
-        background: linear-gradient(180deg, rgba(32, 33, 38, 0.88) 0%, rgba(20, 21, 24, 0.95) 100%);
-        backdrop-filter: blur(24px) saturate(150%);
-        -webkit-backdrop-filter: blur(24px) saturate(150%);
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
-        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.48),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        background: rgba(16, 20, 30, 0.58);
+        backdrop-filter: blur(24px) saturate(175%);
+        -webkit-backdrop-filter: blur(24px) saturate(175%);
+        box-shadow: 0 14px 34px -8px rgba(0, 0, 0, 0.58),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.18);
       }
 
       .nav-indicator {
-        top: 8px;
-        height: 48px;
-        border-radius: 16px;
+        top: 4px;
+        height: calc(100% - 8px);
+        border-radius: var(--radius-pill);
       }
 
       .nav-brand,
@@ -1881,16 +1979,16 @@
       .nav-link {
         flex: 1;
         flex-direction: column;
-        gap: 3px;
-        padding: 7px 6px;
-        min-height: 48px;
-        font-size: 0.72rem;
+        gap: 2px;
+        padding: 4px 4px;
+        min-height: 39px;
+        font-size: 0.64rem;
       }
 
       .nav-link svg {
         display: block;
-        width: 17px;
-        height: 17px;
+        width: 15px;
+        height: 15px;
       }
 
       .timeline-card {
@@ -1946,9 +2044,249 @@
         bottom: calc(86px + env(safe-area-inset-bottom, 0px));
       }
     }
+
+    /* 스킬 2줄 그룹화 & 개인 취미 분리 */
+    .skills-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skills-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .skills-group-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .skills-hobby-note {
+      margin-top: 2px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* 프로젝트 카드 교과·영역 배지 */
+    .subject-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.71rem;
+      font-weight: 500;
+      color: rgba(232, 238, 248, 0.82);
+      white-space: nowrap;
+    }
+
+    .cat-label[data-cat="Humanities"] {
+      color: #E2B89A;
+    }
+
+    /* 3년 학업·진로 로드맵 3열 그리드 */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--grid-gap);
+      margin-bottom: var(--grid-gap);
+    }
+
+    .roadmap-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 24px;
+    }
+
+    .roadmap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .roadmap-grade {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+
+    .roadmap-phase {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .roadmap-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+    }
+
+    .roadmap-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .roadmap-subjects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* 프로젝트 상세 모달 실물 사진 슬롯 (이미지 경로 입력 시 자동 표시) */
+    .modal-image-wrap {
+      display: none;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(10, 13, 20, 0.6);
+    }
+
+    .modal-image-wrap.has-image {
+      display: block;
+    }
+
+    .modal-image {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+    }
+
+    .modal-image-caption {
+      padding: 8px 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* 모달 외부 링크 / 정적 보고서 버튼 그룹 */
+    .modal-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    @media (max-width: 1024px) {
+      .roadmap-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .hero-question {
+      margin-top: 8px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 2px solid rgba(158, 192, 245, 0.55);
+      font-size: 0.83rem;
+      color: rgba(226, 232, 244, 0.82);
+      line-height: 1.58;
+    }
+
+    .hero-question-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-right: 6px;
+    }
+
+    @media (max-width: 767px) {
+      .roadmap-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .filter-bar {
+        padding: 5px;
+        gap: 4px;
+      }
+
+      .filter-chip {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 0.78rem;
+      }
+    }
+
+    /* Ctrl+P / Cmd+P PDF 저장용 깔끔한 인쇄 스타일 */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        padding: 0 !important;
+      }
+
+      .ambient-bg,
+      .scroll-progress,
+      .floating-nav,
+      .filter-bar,
+      .hero-actions,
+      .contact-actions,
+      .project-open-cue,
+      .soft-toast {
+        display: none !important;
+      }
+
+      .bento-card,
+      .identity-row,
+      .skill-pill,
+      .tag-chip,
+      .hero-question {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        border: 1px solid #D1D5DB !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        break-inside: avoid;
+      }
+
+      .hero-name,
+      .hero-headline,
+      .section-title,
+      .project-title,
+      .roadmap-title,
+      .timeline-title,
+      .identity-key {
+        color: #111827 !important;
+      }
+
+      .hero-subcopy,
+      .project-summary,
+      .roadmap-desc,
+      .timeline-desc,
+      .tile-eyebrow,
+      .school-caption {
+        color: #4B5563 !important;
+      }
+    }
   </style>
 </head>
 <body>
+  <!-- 은은하게 천천히 움직이는 소프트 블러 배경 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-orb ambient-orb--4"></div>
+  </div>
+
   <!-- 상단 초슬림 스크롤 진행 바 -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
@@ -2011,10 +2349,14 @@
                 박예준 <span class="hero-name-en">Park Ye-jun</span>
               </h1>
               <p class="hero-headline">
-                저전력 반도체 아키텍처와 지속 가능한 하드웨어 기술을 탐구하는 예비 반도체 설계사입니다.
+                저전력 반도체 아키텍처와 하드웨어 회로를 직접 만들고 검증하는 예비 반도체 설계사입니다.
               </p>
               <p class="hero-subcopy">
-                물리학적 원리를 실제 회로로 옮겨 보고, 떠오른 아이디어를 웹과 보고서로 차분히 정리해 기록합니다.
+                교과서 속 물리 원리를 브레드보드 회로와 측정 실험으로 확인하고, 시행착오와 결과를 웹 아카이브로 기록합니다.
+              </p>
+              <p class="hero-question">
+                <span class="hero-question-tag">Q.</span>
+                AI 데이터센터의 전력 병목과 발열을 소자·회로 단계에서 어떻게 줄일 수 있을까?
               </p>
             </div>
           </div>
@@ -2022,16 +2364,16 @@
           <div class="hero-bottom-bar">
             <div class="hero-stats" aria-label="기록 요약">
               <div class="hero-stat">
-                <span class="hero-stat-value" id="statProjectCount">5</span>
+                <span class="hero-stat-value" id="statProjectCount">6</span>
                 <span class="hero-stat-label">탐구 프로젝트</span>
               </div>
               <div class="hero-stat">
-                <span class="hero-stat-value" id="statReportCount">1</span>
-                <span class="hero-stat-label">첨부 보고서</span>
+                <span class="hero-stat-value" id="statReportCount">2</span>
+                <span class="hero-stat-label">연결 보고서·링크</span>
               </div>
               <div class="hero-stat">
                 <span class="hero-stat-value">2026</span>
-                <span class="hero-stat-label">활동 아카이브</span>
+                <span class="hero-stat-label">1학년 아카이브</span>
               </div>
             </div>
 
@@ -2043,7 +2385,7 @@
                 </svg>
               </a>
               <a href="#timeline" class="btn-pill btn-pill--subtle">
-                <span>활동 이력</span>
+                <span>로드맵 · 이력</span>
               </a>
             </div>
           </div>
@@ -2054,13 +2396,13 @@
           <p class="tile-eyebrow">요즘 집중하고 있는 것</p>
           <div>
             <p class="now-text">
-              저전력 회로 설계 기초 · AI 데이터센터 효율화 탐구 · 프론트엔드 UI 구현
+              PIM·액침 냉각 저전력 구조 분석 · 무선 전력 전송 회로 효율 실험 · 포트폴리오 UI 개선
             </p>
-            <p class="now-note">2026년 기준 탐구와 실습을 병행하며 정리 중입니다.</p>
+            <p class="now-note">2026년 1학년 탐구와 실험 수치를 정리 중입니다.</p>
           </div>
         </article>
 
-        <!-- [수정 구역: 관심 분야 키워드 타일 (1x1)] -->
+        <!-- [수정 구역: 주로 하는 활동 타일 (1x1)] -->
         <article class="bento-card tile-identity reveal-item" style="--reveal-delay: 110ms;">
           <p class="tile-eyebrow">주로 하는 활동</p>
           <div class="identity-list">
@@ -2074,7 +2416,7 @@
               </div>
               <div class="identity-copy">
                 <span class="identity-key">반도체 탐구</span>
-                <span class="identity-desc">저전력·친환경 아키텍처</span>
+                <span class="identity-desc">저전력·열관리 구조</span>
               </div>
             </div>
 
@@ -2106,56 +2448,42 @@
           </div>
         </article>
 
-        <!-- [수정 구역: 스킬 & 관심사 정적 칩 타일 (2x1)] -->
+        <!-- [수정 구역: 스킬 & 관심사 2줄 그룹 타일 (2x1)] -->
         <article class="bento-card tile-skills reveal-item" style="--reveal-delay: 150ms;">
-          <p class="tile-eyebrow">다루고 관심 두는 것들</p>
-          <div class="skills-wrap" id="skillsContainer" aria-label="보유 스킬 및 관심 분야 목록"></div>
+          <p class="tile-eyebrow">전공 관심사 & 제작 도구</p>
+          <div class="skills-groups">
+            <div class="skills-group">
+              <span class="skills-group-label">하드웨어 · 전공</span>
+              <div class="skills-wrap" id="hardwareSkillsContainer" aria-label="하드웨어 및 전공 관심사"></div>
+            </div>
+            <div class="skills-group">
+              <span class="skills-group-label">개발 · 제작 도구</span>
+              <div class="skills-wrap" id="devSkillsContainer" aria-label="개발 및 제작 도구"></div>
+            </div>
+          </div>
+          <p class="skills-hobby-note">개인 관심사 · 밤하늘 천체 촬영(Expert RAW)</p>
         </article>
       </div>
     </section>
 
     <!-- ======================================================================
-         2. PROJECTS & RESEARCH SHOWCASE (각 활동 안에 보고서 첨부)
+         2. PROJECTS & RESEARCH SHOWCASE (교과 연계 배지 + 4단 공학 탐구 모달)
          ====================================================================== -->
     <section id="projects" class="section-block" aria-labelledby="projectsHeading">
       <div class="section-head reveal-item">
         <div>
-          <span class="section-caption">각 활동을 누르면 상세 내용과 첨부 보고서를 확인할 수 있습니다</span>
+          <span class="section-caption">각 활동을 누르면 교과 연결·시행착오·후속 탐구와 정적 보고서 링크를 확인할 수 있습니다</span>
           <h2 id="projectsHeading" class="section-title">프로젝트와 탐구 기록</h2>
         </div>
 
         <div class="projects-toolbar">
           <div class="filter-bar" id="filterBar" role="tablist" aria-label="프로젝트 카테고리 필터">
             <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
-            <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="All">전체 <span class="filter-count" data-count="All">5</span></button>
-            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Research">반도체·탐구 <span class="filter-count" data-count="Research">2</span></button>
+            <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="All">전체 <span class="filter-count" data-count="All">6</span></button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Research">반도체·과학 <span class="filter-count" data-count="Research">1</span></button>
             <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Hardware">물리·실험 <span class="filter-count" data-count="Hardware">2</span></button>
             <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Web">웹·개발 <span class="filter-count" data-count="Web">1</span></button>
-          </div>
-
-          <button type="button" id="ownerToggleBtn" class="btn-pill btn-pill--subtle btn-pill--sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="11" width="18" height="11" rx="3"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            <span id="ownerToggleLabel">나만 편집</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 관리자 모드 활성화 시 부드럽게 펼쳐지는 백업/안내 바 -->
-      <div id="ownerBannerDrawer" class="owner-banner-drawer" aria-hidden="true">
-        <div class="owner-banner-inner">
-          <div class="owner-banner">
-            <div class="owner-banner-copy">
-              <span class="owner-banner-dot" aria-hidden="true"></span>
-              <span>관리자 모드 · 원하는 활동 카드를 열어 보고서를 바로 첨부하거나 공개 여부를 바꿀 수 있습니다.</span>
-            </div>
-            <div class="owner-banner-actions">
-              <button type="button" id="exportBackupBtn" class="btn-pill btn-pill--subtle btn-pill--sm">백업 내보내기</button>
-              <button type="button" id="importBackupBtn" class="btn-pill btn-pill--subtle btn-pill--sm">백업 불러오기</button>
-              <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
-            </div>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="Humanities">교과·융합 <span class="filter-count" data-count="Humanities">2</span></button>
           </div>
         </div>
       </div>
@@ -2164,19 +2492,21 @@
     </section>
 
     <!-- ======================================================================
-         3. ACTIVITY TIMELINE (2026년 활동 이력)
+         3. ACADEMIC ROADMAP & ACTIVITY TIMELINE (3년 로드맵 + 2026 활동 이력)
          ====================================================================== -->
     <section id="timeline" class="section-block" aria-labelledby="timelineHeading">
       <div class="section-head reveal-item">
         <div>
-          <span class="section-caption">차곡차곡 쌓아 온 시간</span>
-          <h2 id="timelineHeading" class="section-title">2026년 활동 이력</h2>
+          <span class="section-caption">1학년 기초 탐구에서 2·3학년 심화 선택과목으로 이어지는 진로 설계</span>
+          <h2 id="timelineHeading" class="section-title">학업 로드맵 & 2026년 이력</h2>
         </div>
       </div>
 
+      <!-- 3년 학업·진로 로드맵 -->
+      <div class="roadmap-grid reveal-item" id="roadmapGrid" aria-label="3년 학업 및 진로 로드맵"></div>
+
       <!-- [수정 구역: 활동 이력 타임라인 목록] -->
       <div class="bento-card timeline-card reveal-item">
-        <!-- [수정 구역 5: 아래 스크립트의 TIMELINE_DATA 배열에서 자동 생성됩니다] -->
         <ol class="timeline-list" id="timelineList"></ol>
       </div>
     </section>
@@ -2185,9 +2515,8 @@
          4. CONTACT & FOOTER
          ====================================================================== -->
     <footer id="contact" class="section-block" aria-label="연락처 및 푸터">
-      <!-- [수정 구역: 연락처 이메일 주소 및 GitHub / 기록 링크] -->
       <div class="bento-card contact-card reveal-item">
-        <p class="contact-quote">새로운 회로와 아이디어를 함께 탐구할 이야기를 기다립니다.</p>
+        <p class="contact-quote">회로 실험과 저전력 반도체, 웹 제작에 관한 이야기를 나눕니다.</p>
 
         <div class="contact-actions">
           <button
@@ -2207,34 +2536,22 @@
             type="button"
             class="btn-pill btn-pill--subtle social-link-btn"
             data-label="GitHub"
-            data-url="#"
+            data-url="https://github.com/zunniindea"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.56 9.56 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path>
             </svg>
             <span>GitHub</span>
           </button>
-
-          <button
-            type="button"
-            class="btn-pill btn-pill--subtle social-link-btn"
-            data-label="기록 / X"
-            data-url="#"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"></path>
-            </svg>
-            <span>기록 / X</span>
-          </button>
         </div>
 
-        <p class="footer-copy">© 2026 박예준 · 탐구와 작업 기록</p>
+        <p class="footer-copy">© 2026 박예준 · 탐구와 실험 기록 아카이브</p>
       </div>
     </footer>
   </main>
 
   <!-- ========================================================================
-       모달 1: 프로젝트 상세 보기 + 해당 활동에 보고서 첨부/열람
+       프로젝트 상세 모달 (공학 탐구 4단 구성 + 사진 슬롯 + 정적 보고서/외부 링크)
        ======================================================================== -->
   <div id="projectModal" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="detail-sheet" id="detailSheet">
@@ -2246,6 +2563,7 @@
         <div class="sheet-header-meta">
           <div class="sheet-meta-row">
             <span id="modalCategory" class="cat-label"></span>
+            <span id="modalSubject" class="subject-badge"></span>
             <span id="modalPeriod" class="project-period"></span>
           </div>
           <h3 id="modalTitle" class="sheet-title"></h3>
@@ -2258,139 +2576,47 @@
       </div>
 
       <div class="sheet-body">
+        <figure id="modalImageWrap" class="modal-image-wrap">
+          <img id="modalImage" class="modal-image" src="" alt="" loading="lazy" />
+          <figcaption id="modalImageCaption" class="modal-image-caption"></figcaption>
+        </figure>
+
         <p id="modalSummary" class="detail-summary-box"></p>
 
         <div class="detail-section-card">
-          <span class="detail-section-label">배경과 목표</span>
-          <p id="modalBackground" class="detail-section-text"></p>
+          <span class="detail-section-label">1. 탐구 계기 (교과 연결)</span>
+          <p id="modalMotivation" class="detail-section-text"></p>
         </div>
 
         <div class="detail-section-card">
-          <span class="detail-section-label">진행한 내용</span>
+          <span class="detail-section-label">2. 설계·실험 및 사용 도구</span>
           <p id="modalExecution" class="detail-section-text"></p>
         </div>
 
         <div class="detail-section-card">
-          <span class="detail-section-label">느낀 점과 배운 것</span>
-          <p id="modalInsight" class="detail-section-text"></p>
+          <span class="detail-section-label">3. 시행착오와 해결 과정</span>
+          <p id="modalTroubleshooting" class="detail-section-text"></p>
+        </div>
+
+        <div class="detail-section-card">
+          <span class="detail-section-label">4. 한계점 및 후속 탐구</span>
+          <p id="modalNextStep" class="detail-section-text"></p>
         </div>
 
         <div id="modalTags" class="sheet-tags"></div>
 
-        <!-- 이 활동에 연결된 보고서 / 첨부 파일 -->
-        <div class="project-files-section">
+        <!-- 정적 GitHub 보고서 & 외부 배포/저장소 링크 -->
+        <div class="project-files-section" id="modalResourcesSection">
           <div class="project-files-head">
-            <h4 class="project-files-title">이 활동의 보고서 · 첨부 파일</h4>
-            <button type="button" id="toggleInlineUploadBtn" class="btn-pill btn-pill--subtle btn-pill--sm">
-              + 보고서 추가
-            </button>
+            <h4 class="project-files-title">보고서 · 관련 링크</h4>
           </div>
-
-          <div id="attachedFileList" class="attached-file-list"></div>
-
-          <!-- 관리자 모드에서 바로 파일을 이 활동에 첨부하는 폼 -->
-          <form id="inlineUploadForm" class="inline-uploader" novalidate>
-            <label class="upload-dropzone" id="uploadDropzone" for="reportFileInput">
-              <input
-                type="file"
-                id="reportFileInput"
-                accept=".pdf,.txt,.md,.doc,.docx,.hwp,.hwpx,.ppt,.pptx,.png,.jpg,.jpeg,.webp"
-                aria-label="이 활동에 첨부할 보고서 파일 선택"
-              />
-              <p class="upload-title">보고서 파일을 끌어다 놓거나 눌러서 선택하세요</p>
-              <p class="upload-sub">PDF, HWP, DOCX, PPTX, TXT, MD, 이미지 (최대 10MB)</p>
-              <span id="selectedFilePill" class="selected-file-pill"></span>
-            </label>
-
-            <div class="form-field">
-              <label class="form-label" for="reportTitleInput">파일 표시 제목</label>
-              <input id="reportTitleInput" class="form-input" type="text" placeholder="예: 심화 탐구 최종 보고서" required />
-            </div>
-
-            <div class="uploader-footer">
-              <div class="visibility-toggle" role="radiogroup" aria-label="공개 범위 선택">
-                <button type="button" class="vis-opt is-active" data-vis="private">나만 보기</button>
-                <button type="button" class="vis-opt" data-vis="public">공개</button>
-              </div>
-              <button type="submit" class="btn-pill btn-pill--primary btn-pill--sm">이 활동에 첨부</button>
-            </div>
-          </form>
+          <div id="modalLinksRow" class="modal-links-row"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================================
-       모달 2: 첨부 보고서 미리보기 / 다운로드 / 삭제
-       ======================================================================== -->
-  <div id="reportModal" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle" aria-hidden="true">
-    <div class="detail-sheet" id="reportSheet">
-      <div class="sheet-handle-wrap" id="reportSheetHandle" aria-hidden="true">
-        <div class="sheet-handle"></div>
-      </div>
-
-      <div class="sheet-header">
-        <div class="sheet-header-meta">
-          <div class="sheet-meta-row">
-            <span id="reportModalParent" class="cat-label"></span>
-            <span id="reportModalDate" class="project-period"></span>
-            <span id="reportModalVis" class="privacy-pill"></span>
-          </div>
-          <h3 id="reportModalTitle" class="sheet-title"></h3>
-        </div>
-        <button type="button" id="closeReportModalBtn" class="sheet-close-btn" aria-label="미리보기 닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <div class="sheet-body">
-        <div id="reportPreviewContainer" class="report-preview-box"></div>
-
-        <div class="report-modal-actions">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" id="downloadReportBtn" class="btn-pill btn-pill--primary btn-pill--sm">파일 다운로드</button>
-            <button type="button" id="toggleReportVisBtn" class="btn-pill btn-pill--subtle btn-pill--sm" style="display:none;">공개 설정 전환</button>
-          </div>
-          <button type="button" id="deleteReportBtn" class="btn-danger-ghost" style="display:none;">첨부 삭제</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       모달 3: 나만 편집 (관리자 비밀번호 잠금 해제)
-       ======================================================================== -->
-  <div id="pinModal" class="detail-backdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle" aria-hidden="true">
-    <div class="detail-sheet detail-sheet--compact">
-      <div class="sheet-header">
-        <div class="sheet-header-meta">
-          <span class="cat-label">본인 전용 편집 잠금 해제</span>
-          <h3 id="pinModalTitle" class="sheet-title">관리자 비밀번호 입력</h3>
-        </div>
-        <button type="button" id="closePinModalBtn" class="sheet-close-btn" aria-label="비밀번호 창 닫기">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <form id="pinForm" class="sheet-body" novalidate>
-        <p class="detail-section-text">
-          비밀번호를 입력하면 각 활동 카드 안에서 보고서를 직접 첨부·삭제하고, '나만 보기' 파일까지 확인할 수 있습니다. (초기 비밀번호: <strong>2029</strong> · 코드의 [수정 구역]에서 변경 가능)
-        </p>
-        <div class="form-field">
-          <label class="form-label" for="pinInput">비밀번호</label>
-          <input id="pinInput" class="form-input" type="password" inputmode="numeric" placeholder="비밀번호 입력" autocomplete="off" required />
-        </div>
-        <p id="pinError" class="pin-error" role="alert"></p>
-        <button type="submit" class="btn-pill btn-pill--primary" style="width:100%;">잠금 해제</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- 하단 둥근 무광 토스트 알림 -->
+  <!-- 하단 둥근 유리 토스트 알림 -->
   <div id="softToast" class="soft-toast" role="status" aria-live="polite">
     <svg class="toast-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="10"></circle>
@@ -2401,125 +2627,201 @@
 
   <script>
     /* ========================================================================
-       [수정 구역 1: 내 기본 설정 — 처음 배포할 때 여기 4줄만 바꾸면 됩니다!]
+       [수정 구역 1: 내 기본 설정 — 이메일만 실제 주소로 바꾸면 바로 배포 가능!]
        ======================================================================== */
     const SITE_CONFIG = {
-      ownerPasscode: "2029",             // ① 나만 편집 비밀번호 (원하는 숫자/문자로 변경)
-      email: "your.email@example.com",   // ② '이메일 복사' 버튼 클릭 시 복사될 내 이메일
-      githubUrl: "#",                    // ③ GitHub 주소 (예: "https://github.com/내아이디")
-      socialUrl: "#"                     // ④ 기록 / X 주소 (예: "https://x.com/내아이디")
+      email: "your.email@example.com",       // ① '이메일 복사' 버튼 클릭 시 복사될 내 이메일
+      githubUrl: "https://github.com/zunniindea" // ② 내 GitHub 주소
     };
-    const OWNER_PASSCODE = SITE_CONFIG.ownerPasscode;
 
     /* ========================================================================
-       [수정 구역 2: 다루고 관심 두는 것들 (스킬·관심사 태그)]
+       [수정 구역 2: 전공 관심사 & 개발 도구 (2줄 분리)]
        ======================================================================== */
-    const skills = [
+    const hardwareSkills = [
       "Low-Power Architecture",
       "PIM Semiconductor",
       "Circuit Prototyping",
-      "Electromagnetic Induction",
+      "Electromagnetic Induction"
+    ];
+
+    const devSkills = [
       "HTML5",
       "CSS3",
       "JavaScript",
       "GitHub Pages",
       "UI/UX Design",
-      "Astrophotography (Expert RAW)",
-      "Audio Arrangement",
       "컴퓨터활용능력 2급(필기)"
     ];
 
     /* ========================================================================
-       [수정 구역 3: 프로젝트 & 탐구 목록]
-       category 값: "Research" (반도체·탐구) | "Hardware" (물리·실험) | "Web" (웹·개발)
+       [수정 구역 3: 프로젝트 & 탐구 목록 (공학 탐구 4단 구성 + 정적 보고서/사진)]
+       - category: "Research" (반도체·과학) | "Hardware" (물리·실험) | "Web" (웹·개발) | "Humanities" (교과·융합)
+       - image: GitHub 저장소에 /images/파일.jpg 를 올린 뒤 "./images/파일.jpg" 입력 시 모달 상단에 자동 표시
+       - resources: GitHub 저장소에 /reports/파일.pdf 를 올린 뒤 url: "./reports/파일.pdf" 입력 시 모든 기기에서 열람 가능
        ======================================================================== */
     const projects = [
       {
         id: "pim-datacenter",
         category: "Research",
-        categoryLabel: "반도체·탐구",
+        categoryLabel: "반도체·과학",
+        subjectBadge: "진로 · 심화 탐구",
         period: "2026.11 — 2026.12",
         title: "AI 데이터센터 에너지 효율화 아키텍처 탐구",
-        summary: "PIM(Processing-in-Memory) 반도체와 액침 냉각 기술을 함께 살펴보며, 데이터센터의 전력 병목과 발열 문제를 줄일 수 있는 구조를 탐구했습니다.",
-        tags: ["PIM 반도체", "액침 냉각", "저전력 설계", "친환경 IT"],
+        summary: "폰 노이만 구조의 데이터 이동 병목을 줄이는 PIM(Processing-in-Memory) 반도체와 서버 발열을 직접 식히는 액침 냉각 기술의 결합 효과를 조사·발표했습니다.",
+        tags: ["PIM 반도체", "액침 냉각", "저전력 설계", "전력 병목"],
+        image: "",
+        imageCaption: "",
         details: {
-          background: "AI 모델 규모 확대에 따른 데이터센터의 막대한 전력 소모와 폰 노이만 구조의 데이터 이동 병목 현상을 분석했습니다.",
-          execution: "메모리 내부에서 직접 연산을 처리하는 PIM 아키텍처의 원리와, 비전도성 액체를 활용한 액침 냉각(Liquid Immersion Cooling)의 열효율 시너지를 조사해 발표했습니다.",
-          insight: "단일 소자의 성능 향상뿐 아니라 패키징, 열관리, 시스템 구조 전반을 함께 바라보는 친환경 반도체 설계 관점을 기를 수 있었습니다."
-        }
+          motivation: "통합과학 에너지 전환과 효율 단원을 공부하다가, AI 모델 규모가 커질수록 연산 자체보다 메모리—연산 장치 간 데이터 이동과 냉각에 막대한 전력이 쓰인다는 점에 의문이 생겨 탐구를 시작했습니다.",
+          execution: "기존 GPU—HBM 분리 구조와 메모리 내부에서 직접 연산을 처리하는 PIM 아키텍처의 데이터 이동 경로를 비교하고, 비전도성 냉각액을 쓰는 액침 냉각(Liquid Immersion Cooling)의 열전달 효율 자료를 정리해 발표 자료로 구성했습니다.",
+          troubleshooting: "처음에는 PIM 소자의 연산 속도 향상에만 초점을 맞췄으나, 메모리 내부 연산으로 발생하는 국부 발열 문제가 해결되지 않으면 실효성이 떨어진다는 점을 확인하고 열관리(액침 냉각)를 함께 묶는 구조로 발표 논리를 수정했습니다.",
+          nextStep: "문헌 조사 중심이어서 실제 전력 소모 수치를 직접 시뮬레이션하지 못한 한계가 있습니다. 2학년 물리학·데이터 과학에서 열전달 공식과 전력 효율 모델을 정량적으로 계산해 볼 계획입니다."
+        },
+        resources: [
+          { label: "탐구 발표 보고서 (PDF 준비 중)", url: "#", type: "report" }
+        ]
       },
       {
         id: "wireless-power-transfer",
         category: "Hardware",
         categoryLabel: "물리·실험",
+        subjectBadge: "사이언스플러스 · 물리팀",
         period: "2026.09 — 2026.12",
         title: "전자기 유도 기반 무선 전력 전송 회로 제작",
-        summary: "교내 프로그램 사이언스플러스 물리팀 활동으로 트랜지스터와 코일을 이용해 무선 전력 전송 송수신 회로를 직접 설계하고 브레드보드에 구현했습니다.",
-        tags: ["전자기 유도", "2N2222A", "회로 조립", "사이언스플러스"],
+        summary: "2N2222A 트랜지스터와 에나멜 동선 코일로 무선 전력 송수신 회로를 직접 조립하고, 코일 간 거리 2cm를 전후로 LED 밝기와 유도 효율이 변하는 구간을 측정·비교했습니다.",
+        tags: ["전자기 유도", "2N2222A", "1kΩ", "브레드보드"],
+        image: "",
+        imageCaption: "",
         details: {
-          background: "교과서 속 전자기 유도 법칙을 실제 작동하는 하드웨어 회로로 직접 확인해 보기 위해 진행한 물리팀 실험 프로젝트입니다.",
-          execution: "2N2222A 트랜지스터, 1kΩ 저항, 에나멜 동선 코일, 170홀 브레드보드를 활용해 발진 송신 회로와 수신 코일을 직접 만들고 테스트했습니다.",
-          insight: "코일 권선 수와 거리, 소자 배치에 따라 전력 전달 효율이 달라지는 과정을 체감하며 기초 아날로그 회로의 감각을 익혔습니다."
-        }
+          motivation: "교과서 속 패러데이 전자기 유도 법칙이 실제 무선 충전 회로에서 어떻게 발진과 전력 전달로 이어지는지 직접 손으로 회로를 꾸며 확인하고자 교내 과학 프로그램 사이언스플러스 물리팀에서 진행했습니다.",
+          execution: "2N2222A NPN 트랜지스터, 1kΩ 저항, 에나멜 동선으로 직접 감은 송신·수신 코일, 170홀 브레드보드, LED를 사용해 발진 송신 회로와 수신 회로를 조립하고 코일 간격·정렬 각도에 따른 LED 점등 상태를 비교했습니다.",
+          troubleshooting: "초기 조립 시 LED가 켜지지 않아 배선을 점검한 결과 에나멜 동선 끝단 피복이 덜 벗겨져 접촉 불량이 발생한 것을 확인했습니다. 사포로 피복을 정리한 뒤에는 코일 거리가 2cm를 넘어가며 밝기가 급격히 떨어지는 현상을 관찰했고, 중심축 정렬과 권선 수를 맞춰 점등 안정 구간을 확보했습니다.",
+          nextStep: "단순 육안(LED 밝기)으로 효율을 비교해 정밀한 출력 전력(mW) 측정까지는 가지 못했습니다. 추후 공진 커패시터를 추가해 LC 공진 주파수를 맞추고 멀티미터로 거리별 전압·전류 그래프를 측정할 예정입니다."
+        },
+        resources: [
+          { label: "회로 실험 보고서 (PDF 준비 중)", url: "#", type: "report" }
+        ]
       },
       {
         id: "vitamin-c-resistance",
         category: "Hardware",
         categoryLabel: "물리·실험",
+        subjectBadge: "통합과학2 · 사이언스플러스",
         period: "2026.11",
         title: "비타민 C 수용액의 전기 저항 측정 실험",
-        summary: "교내 프로그램 사이언스플러스 실험 활동으로 용액 조건에 따른 전기 저항 변화를 측정하고 전해질 전도 특성을 분석했습니다.",
-        tags: ["전기 저항", "전도도 분석", "물리·화학 실험"],
+        summary: "비타민 C 수용액의 농도 조건에 따른 전기 저항 변화를 반복 측정하고, 전극 접촉 저항과 용액 온도 같은 오차 요인을 통제하며 전해질 전도 특성을 분석했습니다.",
+        tags: ["전기 저항", "전해질 전도도", "변인 통제"],
+        image: "",
+        imageCaption: "",
         details: {
-          background: "일상 속 유기산(비타민 C) 수용액이 지니는 전기적 특성과 이온 농도에 따른 저항 변화 원리를 탐구했습니다.",
-          execution: "조건별 수용액 시료를 준비해 전기 저항을 반복 측정하고, 오차 요인을 통제하며 데이터 패턴을 정리했습니다.",
-          insight: "이론 값과 실제 측정값 사이의 변수(접촉 저항, 온도 등)를 통제하는 실험 설계의 중요성을 체감했습니다."
-        }
+          motivation: "통합과학 산·염기와 전해질 단원에서 약산인 비타민 C(아스코르브산) 수용액의 이온 농도가 달라질 때 전기 저항이 얼마나 선형적으로 변하는지 확인하기 위해 실험을 설계했습니다.",
+          execution: "농도별 비타민 C 수용액 시료를 준비해 동일 간격으로 고정한 두 전극 사이의 전기 저항을 반복 측정하고, 측정값을 표로 정리해 농도—저항 추세를 비교했습니다.",
+          troubleshooting: "같은 시료에서도 측정할 때마다 저항값이 흔들리는 문제가 생겨 원인을 찾은 결과, 전극이 잠기는 깊이와 전극 표면 산화막이 접촉 저항에 큰 영향을 준다는 것을 확인했습니다. 전극 깊이를 고정하고 매 측정 전 증류수로 세척·건조하는 절차로 편차를 줄였습니다.",
+          nextStep: "온도에 따른 이온 이동도 변화까지 동시에 제어하지 못한 아쉬움이 있어, 2학년 화학·물리학 실험에서 온도 센서를 함께 두고 저항률(ρ)까지 환산해 볼 계획입니다."
+        },
+        resources: []
       },
       {
         id: "community-web-portal",
         category: "Web",
         categoryLabel: "웹·개발",
+        subjectBadge: "웹 제작 · 자율 활동",
         period: "2026.08",
         title: "인터랙티브 커뮤니티 웹 포털 개발 및 배포",
-        summary: "HTML, CSS, JavaScript만으로 커스텀 테마와 아코디언 메뉴, 일일 추천 기능이 담긴 반응형 웹 포털을 제작해 GitHub Pages로 운영했습니다.",
-        tags: ["HTML·CSS·JS", "GitHub Pages", "프론트엔드", "UI 디자인"],
+        summary: "프레임워크 없이 순수 HTML·CSS·JavaScript만으로 커뮤니티('푸른잎') 소개, 스태프 프로필, 아코디언 메뉴, 일일 추천 기능을 구현해 GitHub Pages로 배포·운영했습니다.",
+        tags: ["HTML·CSS·JS", "GitHub Pages", "반응형 UI"],
+        image: "",
+        imageCaption: "",
         details: {
-          background: "소속 커뮤니티('푸른잎')의 소개와 스태프 프로필, 일일 추천 콘텐츠를 한눈에 볼 수 있는 전용 웹 공간을 만들고자 했습니다.",
-          execution: "외부 프레임워크 없이 커스텀 컬러와 폰트, 인터랙티브 아코디언 메뉴, 프로필 레이아웃을 직접 코딩하고 GitHub Pages로 배포했습니다.",
-          insight: "사용하는 사람 입장에서 정보 구조를 정리하고, 코드로 아이디어를 실제 화면으로 옮겨 배포하는 흐름을 익혔습니다."
-        }
+          motivation: "소속 커뮤니티('푸른잎')의 안내와 멤버 프로필, 추천 콘텐츠가 메신저 공지에 흩어져 있어 한곳에서 모바일·PC 모두 편하게 볼 수 있는 전용 웹 포털을 직접 만들고자 시작했습니다.",
+          execution: "외부 라이브러리 없이 시맨틱 HTML 구조, 커스텀 CSS 변수 테마, 자바스크립트 기반 아코디언 메뉴와 일일 추천 로직을 직접 작성하고 GitHub Pages로 정적 배포했습니다.",
+          troubleshooting: "초기 배포 후 모바일 화면에서 메뉴 폭이 넘쳐 가로 스크롤이 생기고 터치 영역이 좁은 문제가 발생했습니다. 미디어 쿼리 분기점을 다시 잡고 `overflow-x: clip`과 44px 이상 터치 타깃을 적용해 실사용 오류를 해결했습니다.",
+          nextStep: "정적 페이지 구조라 콘텐츠를 바꿀 때마다 코드를 직접 수정해야 하는 한계가 있습니다. 이후 JSON 데이터 분리와 더 가벼운 컴포넌트 구조로 리팩토링하는 방향을 고민하고 있습니다."
+        },
+        resources: [
+          { label: "GitHub 저장소 보기", url: "https://github.com/zunniindea", type: "link" }
+        ]
       },
       {
         id: "dongtan-uiseong-mou",
-        category: "Research",
-        categoryLabel: "반도체·탐구",
+        category: "Humanities",
+        categoryLabel: "교과·융합",
+        subjectBadge: "통합사회2",
         period: "2026.11",
         title: "동탄신도시—의성군 지역 상생 교류(MOU) 제안",
-        summary: "수도권 신도시와 지방 소멸 위기 지역 간의 공간 불평등 문제를 살펴보고, 서로 보완할 수 있는 상생 교류 모델을 기획했습니다.",
+        summary: "젊은 인구와 첨단 산업 인프라가 밀집한 동탄신도시와 지방 소멸 위기를 겪는 의성군의 인구·산업 지표를 비교해 상호 보완적 상생 교류 모델을 기획했습니다.",
         tags: ["공간 불평등", "지역 균형 발전", "정책 기획"],
+        image: "",
+        imageCaption: "",
         details: {
-          background: "인구 구조 변화와 수도권 집중화로 커지는 지역 간 격차를 자료를 바탕으로 풀어 보고자 시작한 사회 탐구 프로젝트입니다.",
-          execution: "젊은 인구와 산업 인프라가 밀집한 동탄신도시와 농업·지역 자원이 풍부한 의성군의 특성을 비교해 상호 보완적 교류(MOU) 방안을 제안했습니다.",
-          insight: "공학적 시야에 사회적·지속가능성 관점을 더해, 기술과 정책이 공동체 문제를 어떻게 풀 수 있을지 고민해 보는 계기가 되었습니다."
-        }
+          motivation: "통합사회 공간 불평등과 지역 격차 단원을 배우며, 수도권 신도시의 과밀 문제와 지방 군 단위의 인구 감소 문제를 따로 보지 않고 두 지역을 연결해 풀 수 있는지 탐구했습니다.",
+          execution: "동탄신도시의 반도체·IT 산업 기반 및 청년 인구 구조와 의성군의 농업·지역 자원 데이터를 비교 분석하고, 체험·농산물 직거래·교육 교류를 묶은 MOU 제안서를 작성했습니다.",
+          troubleshooting: "초반에는 단순한 자매결연이나 일회성 관광 행사 위주로 아이디어가 흘러 실효성이 부족했습니다. 양측 지역 주민이 실질적으로 얻을 이익(신도시의 합리적 먹거리·체험 수요 ↔ 의성군의 안정적 판로·생활인구 유입)을 수치와 구조도로 재정리했습니다.",
+          nextStep: "예산 조달과 실제 지자체 행정 절차까지는 반영하지 못한 점이 한계입니다. 추후 공공데이터포털 통계를 활용해 예상 경제 효과를 간단히 추정해 보고 싶습니다."
+        },
+        resources: []
+      },
+      {
+        id: "korean-it-ad",
+        category: "Humanities",
+        categoryLabel: "교과·융합",
+        subjectBadge: "국어 · 교과 융합",
+        period: "2026.10",
+        title: "IT 전문 용어 순화 공익광고 기획 (기술은 쉽게, 말은 바르게)",
+        summary: "디지털 기기와 온라인 서비스에 넘쳐나는 어려운 영어 IT 전문 용어로 인한 정보 격차 문제를 짚고, 비전공자도 쉽게 이해할 수 있는 순화 표현 공익광고를 제작했습니다.",
+        tags: ["국어 순화", "디지털 포용", "정보 격차 해소"],
+        image: "",
+        imageCaption: "",
+        details: {
+          motivation: "국어 매체·언어 단원 활동에서 평소 익숙하게 쓰던 UI, 클라우드, 피싱 같은 IT 외래어·전문 용어가 고령층이나 비전공자에게는 디지털 진입 장벽이 된다는 점에 주목했습니다.",
+          execution: "일상에서 자주 마주치는 IT 용어 사례를 조사해 쉬운 우리말 대체 표현과 대비되는 카피('기술은 쉽게, 말은 바르게!')를 구성하고 공익광고 시안을 제작했습니다.",
+          troubleshooting: "전문 용어를 무조건 우리말로만 바꾸면 오히려 의미가 어색해지는 경우가 있었습니다. 직관적인 우리말 설명을 함께 병기하는 방향으로 기준을 세워 전달력을 높였습니다.",
+          nextStep: "앞으로 웹 UI나 하드웨어 사용 설명서를 직접 만들 때도 개발자 중심 용어보다 처음 보는 사용자가 바로 이해할 수 있는 문구를 쓰는 습관으로 이어 가고자 합니다."
+        },
+        resources: []
       }
     ];
 
     /* ========================================================================
-       [수정 구역 4: 2026년 활동 이력 (타임라인)]
-       새 활동을 추가할 때 맨 위에 { date, title, desc } 한 줄만 넣으면 됩니다.
+       [수정 구역 4: 3년 학업·진로 로드맵]
+       ======================================================================== */
+    const roadmapData = [
+      {
+        grade: "1학년 · 2026",
+        phase: "기초 탐구",
+        title: "물리 원리 실험 & 웹 기록 습관화",
+        desc: "전자기 유도 회로 제작, 저항 측정 실험, PIM·액침 냉각 문헌 탐구와 웹 직접 구현을 통해 하드웨어·소프트웨어 기초 감각을 쌓았습니다.",
+        subjects: ["통합과학", "사이언스플러스", "과학독서토론반"]
+      },
+      {
+        grade: "2학년 · 2027",
+        phase: "심화 선택",
+        title: "전자기·물질 원리와 정량 데이터 분석",
+        desc: "회로 효율과 발열 문제를 정량적으로 계산하기 위해 물리·화학 핵심 과목과 기하·데이터 과학을 연계해 심화 실험을 진행할 계획입니다.",
+        subjects: ["물리학", "화학", "역학과 에너지", "기하", "데이터 과학"]
+      },
+      {
+        grade: "3학년 · 2028",
+        phase: "전공 연계",
+        title: "반도체 소자 물성 & 저전력 시스템 설계",
+        desc: "양자·전자기 이론과 미적분, 정보과학을 바탕으로 실제 반도체 공정·저전력 아키텍처 주제의 심화 연구로 연결할 계획입니다.",
+        subjects: ["미적분II", "전자기와 양자", "정보과학"]
+      }
+    ];
+
+    /* ========================================================================
+       [수정 구역 5: 2026년 활동 이력 (타임라인)]
        ======================================================================== */
     const timelineData = [
       {
         date: "2026.11 — 12",
         title: "AI 데이터센터 저전력화(PIM & 액침 냉각) 탐구 발표",
-        desc: "교내 심화 탐구"
+        desc: "교내 심화 탐구 · 데이터 이동 병목 및 열관리 구조 분석"
       },
       {
         date: "2026.09 — 12",
         title: "교내 과학 프로그램 '사이언스플러스(Science Plus)' 물리팀",
-        desc: "무선 전력 전송 회로 제작 및 저항 측정 실험"
+        desc: "2N2222A 무선 전력 전송 회로 제작 및 비타민 C 수용액 저항 측정 실험"
       },
       {
         date: "2026.09",
@@ -2534,39 +2836,7 @@
       {
         date: "2026.08",
         title: "커뮤니티 프론트엔드 웹 포털 제작 및 GitHub Pages 배포",
-        desc: "HTML·CSS·JavaScript 기반 반응형 포털 구축 및 운영"
-      }
-    ];
-
-    /* ========================================================================
-       각 활동(projectId)에 연결되는 기본 예시 보고서
-       ======================================================================== */
-    const defaultAttachments = [
-      {
-        id: "att-pim-summary",
-        projectId: "pim-datacenter",
-        createdAt: 1764547200000,
-        title: "PIM·액침 냉각 심화 탐구 요약본",
-        date: "2026.12.01",
-        visibility: "public",
-        fileName: "AI_데이터센터_PIM_액침냉각_요약.txt",
-        fileExt: "TXT",
-        mimeType: "text/plain",
-        fileSize: 812,
-        textContent: "[AI 데이터센터 에너지 효율화 아키텍처 탐구 요약]\n\n1. 문제 의식\n- 대규모 AI 추론·학습 과정에서 메모리와 연산 장치 간 데이터 이동(폰 노이만 병목)이 전체 전력 소모의 큰 비중을 차지함.\n\n2. 핵심 대안 조합\n- PIM(Processing-in-Memory): 메모리 내부에서 연산을 직접 수행해 데이터 이동 거리를 줄임.\n- 액침 냉각(Liquid Immersion Cooling): 비전도성 냉각액으로 서버 발열을 직접 흡수해 공랭 대비 냉각 전력을 절감함.\n\n3. 결론\n- 단일 반도체 소자 미세화뿐 아니라 시스템 구조와 열관리까지 함께 설계하는 관점이 지속 가능한 반도체 설계의 핵심임."
-      },
-      {
-        id: "att-wireless-lab",
-        projectId: "wireless-power-transfer",
-        createdAt: 1763424000000,
-        title: "무선 전력 전송 브레드보드 실험 노트",
-        date: "2026.11.18",
-        visibility: "private",
-        fileName: "사이언스플러스_무선전력전송_실험노트.txt",
-        fileExt: "TXT",
-        mimeType: "text/plain",
-        fileSize: 640,
-        textContent: "[사이언스플러스 물리팀 실험 노트]\n\n- 사용 부품: 2N2222A NPN 트랜지스터, 1kΩ 저항, 에나멜 동선 코일(송신/수신), 170홀 브레드보드, LED\n- 관찰 내용:\n  1) 송신 코일과 수신 코일의 중심축을 정확히 맞출 때 점등 밝기가 가장 안정적임.\n  2) 코일 간 거리가 2cm 이상 멀어지면 유도 기전력이 급격히 감소함.\n  3) 다음 실험에서는 권선 수와 공진 커패시터 추가에 따른 효율 변화를 비교해 볼 예정."
+        desc: "HTML·CSS·JavaScript 기반 반응형 포털 구축 및 모바일 UI 개선"
       }
     ];
 
@@ -2578,64 +2848,36 @@
     const navIndicator = document.getElementById("navIndicator");
     const filterBar = document.getElementById("filterBar");
     const filterIndicator = document.getElementById("filterIndicator");
-    const skillsContainer = document.getElementById("skillsContainer");
+    const hardwareSkillsContainer = document.getElementById("hardwareSkillsContainer");
+    const devSkillsContainer = document.getElementById("devSkillsContainer");
     const projectsGrid = document.getElementById("projectsGrid");
+    const roadmapGrid = document.getElementById("roadmapGrid");
     const filterButtons = document.querySelectorAll(".filter-chip");
     const navLinks = document.querySelectorAll(".nav-link");
     const sections = document.querySelectorAll("section[id], footer[id]");
     const statProjectCount = document.getElementById("statProjectCount");
     const statReportCount = document.getElementById("statReportCount");
 
-    // 관리자 제어
-    const ownerToggleBtn = document.getElementById("ownerToggleBtn");
-    const ownerToggleLabel = document.getElementById("ownerToggleLabel");
-    const ownerBannerDrawer = document.getElementById("ownerBannerDrawer");
-    const exportBackupBtn = document.getElementById("exportBackupBtn");
-    const importBackupBtn = document.getElementById("importBackupBtn");
-    const importBackupInput = document.getElementById("importBackupInput");
-
-    // 프로젝트 상세 모달 + 인라인 보고서 첨부
+    // 프로젝트 상세 모달
     const projectModal = document.getElementById("projectModal");
     const detailSheet = document.getElementById("detailSheet");
     const sheetHandle = document.getElementById("sheetHandle");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const modalCategory = document.getElementById("modalCategory");
+    const modalSubject = document.getElementById("modalSubject");
     const modalPeriod = document.getElementById("modalPeriod");
     const modalTitle = document.getElementById("modalTitle");
+    const modalImageWrap = document.getElementById("modalImageWrap");
+    const modalImage = document.getElementById("modalImage");
+    const modalImageCaption = document.getElementById("modalImageCaption");
     const modalSummary = document.getElementById("modalSummary");
-    const modalBackground = document.getElementById("modalBackground");
+    const modalMotivation = document.getElementById("modalMotivation");
     const modalExecution = document.getElementById("modalExecution");
-    const modalInsight = document.getElementById("modalInsight");
+    const modalTroubleshooting = document.getElementById("modalTroubleshooting");
+    const modalNextStep = document.getElementById("modalNextStep");
     const modalTags = document.getElementById("modalTags");
-    const attachedFileList = document.getElementById("attachedFileList");
-    const toggleInlineUploadBtn = document.getElementById("toggleInlineUploadBtn");
-    const inlineUploadForm = document.getElementById("inlineUploadForm");
-    const uploadDropzone = document.getElementById("uploadDropzone");
-    const reportFileInput = document.getElementById("reportFileInput");
-    const selectedFilePill = document.getElementById("selectedFilePill");
-    const reportTitleInput = document.getElementById("reportTitleInput");
-    const visButtons = document.querySelectorAll(".vis-opt");
-
-    // 첨부 보고서 미리보기 모달
-    const reportModal = document.getElementById("reportModal");
-    const reportSheet = document.getElementById("reportSheet");
-    const reportSheetHandle = document.getElementById("reportSheetHandle");
-    const closeReportModalBtn = document.getElementById("closeReportModalBtn");
-    const reportModalParent = document.getElementById("reportModalParent");
-    const reportModalDate = document.getElementById("reportModalDate");
-    const reportModalVis = document.getElementById("reportModalVis");
-    const reportModalTitle = document.getElementById("reportModalTitle");
-    const reportPreviewContainer = document.getElementById("reportPreviewContainer");
-    const downloadReportBtn = document.getElementById("downloadReportBtn");
-    const toggleReportVisBtn = document.getElementById("toggleReportVisBtn");
-    const deleteReportBtn = document.getElementById("deleteReportBtn");
-
-    // PIN 잠금 해제 모달
-    const pinModal = document.getElementById("pinModal");
-    const closePinModalBtn = document.getElementById("closePinModalBtn");
-    const pinForm = document.getElementById("pinForm");
-    const pinInput = document.getElementById("pinInput");
-    const pinError = document.getElementById("pinError");
+    const modalResourcesSection = document.getElementById("modalResourcesSection");
+    const modalLinksRow = document.getElementById("modalLinksRow");
 
     // 연락처 & 토스트
     const copyEmailBtn = document.getElementById("copyEmailBtn");
@@ -2644,117 +2886,7 @@
     const toastMessage = document.getElementById("toastMessage");
 
     let activeFilter = "All";
-    let isOwnerUnlocked = false;
-    let openUploaderAfterPin = false;
-    let selectedVisibility = "private";
-    let pendingUploadFile = null;
-    let attachments = [...defaultAttachments];
-    let currentProjectId = null;
-    let currentReportId = null;
     let toastTimer = null;
-
-    /* ========================================================================
-       IndexedDB 로컬 영구 저장소 (활동별 첨부 보고서 보관)
-       ======================================================================== */
-    const DB_NAME = "ParkYejunProjectAttachments";
-    const DB_STORE = "attachments";
-
-    function openVaultDB() {
-      return new Promise((resolve, reject) => {
-        if (!("indexedDB" in window)) {
-          reject(new Error("IndexedDB unavailable"));
-          return;
-        }
-        try {
-          const req = indexedDB.open(DB_NAME, 1);
-          req.onupgradeneeded = () => {
-            const db = req.result;
-            if (!db.objectStoreNames.contains(DB_STORE)) {
-              db.createObjectStore(DB_STORE, { keyPath: "id" });
-            }
-          };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
-
-    async function loadAttachmentsFromStorage() {
-      try {
-        const db = await openVaultDB();
-        const saved = await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readonly");
-          const req = tx.objectStore(DB_STORE).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-        if (saved.length > 0) {
-          attachments = saved.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        } else {
-          await saveAllAttachmentsToStorage(defaultAttachments);
-          attachments = [...defaultAttachments];
-        }
-      } catch (err) {
-        attachments = [...defaultAttachments];
-      }
-      updateSummaryCounters();
-      renderProjects(activeFilter, false);
-    }
-
-    async function saveAttachmentToStorage(item) {
-      try {
-        const db = await openVaultDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readwrite");
-          tx.objectStore(DB_STORE).put(item);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (err) {
-        // 메모리 상태로 유지
-      }
-    }
-
-    async function saveAllAttachmentsToStorage(list) {
-      try {
-        const db = await openVaultDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readwrite");
-          const store = tx.objectStore(DB_STORE);
-          store.clear();
-          list.forEach((item) => store.put(item));
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (err) {
-        // 메모리 상태로 유지
-      }
-    }
-
-    async function deleteAttachmentFromStorage(id) {
-      try {
-        const db = await openVaultDB();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readwrite");
-          tx.objectStore(DB_STORE).delete(id);
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (err) {
-        // 메모리 상태로 유지
-      }
-    }
-
-    /* ========================================================================
-       유틸리티 & 카운터
-       ======================================================================== */
-    function formatBytes(bytes) {
-      if (!bytes || bytes < 1024) return `${bytes || 0} B`;
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -2764,19 +2896,10 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getVisibleAttachmentsForProject(projectId) {
-      return attachments.filter((item) => {
-        if (item.projectId !== projectId) return false;
-        return isOwnerUnlocked || item.visibility === "public";
-      });
-    }
-
     function updateSummaryCounters() {
       statProjectCount.textContent = String(projects.length);
-      const visibleTotal = isOwnerUnlocked
-        ? attachments.length
-        : attachments.filter((a) => a.visibility === "public").length;
-      statReportCount.textContent = String(visibleTotal);
+      const resourceCount = projects.reduce((sum, p) => sum + ((p.resources && p.resources.length) || 0), 0);
+      statReportCount.textContent = String(resourceCount);
 
       document.querySelectorAll(".filter-count").forEach((el) => {
         const key = el.dataset.count;
@@ -2788,17 +2911,45 @@
     }
 
     /* ========================================================================
-       1. 스킬 칩 & 프로젝트 카드 렌더링
+       1. 스킬 칩 (2줄 분리), 프로젝트 카드, 3년 로드맵, 타임라인 렌더링
        ======================================================================== */
-    function renderSkills() {
+    function renderSkillGroup(container, list) {
+      if (!container) return;
       const fragment = document.createDocumentFragment();
-      skills.forEach((label) => {
+      list.forEach((label) => {
         const span = document.createElement("span");
         span.className = "skill-pill";
         span.textContent = label;
         fragment.appendChild(span);
       });
-      skillsContainer.appendChild(fragment);
+      container.appendChild(fragment);
+    }
+
+    function renderRoadmap() {
+      if (!roadmapGrid) return;
+      roadmapGrid.innerHTML = "";
+      const fragment = document.createDocumentFragment();
+
+      roadmapData.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "bento-card roadmap-card";
+        const subjectsHtml = item.subjects
+          .map((subj) => `<span class="tag-chip">${escapeHtml(subj)}</span>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="roadmap-head">
+            <span class="roadmap-grade">${escapeHtml(item.grade)}</span>
+            <span class="roadmap-phase">${escapeHtml(item.phase)}</span>
+          </div>
+          <h3 class="roadmap-title">${escapeHtml(item.title)}</h3>
+          <p class="roadmap-desc">${escapeHtml(item.desc)}</p>
+          <div class="roadmap-subjects">${subjectsHtml}</div>
+        `;
+        fragment.appendChild(card);
+      });
+
+      roadmapGrid.appendChild(fragment);
     }
 
     function renderProjects(filter, animate = true) {
@@ -2829,33 +2980,22 @@
 
         const indexNum = String(idx + 1).padStart(2, "0");
         const tagsHtml = project.tags
-          .map((tag) => `<span class="tag-chip">${tag}</span>`)
+          .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
           .join("");
-
-        const attachedCount = getVisibleAttachmentsForProject(project.id).length;
-        const attachBadgeHtml = attachedCount > 0
-          ? `<span class="project-attachment-cue">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <path d="M14 2v6h6"></path>
-              </svg>
-              첨부 보고서 ${attachedCount}
-            </span>`
-          : "";
 
         card.innerHTML = `
           <div>
             <div class="project-meta-top">
               <div class="project-meta-left">
                 <span class="project-index">${indexNum}</span>
-                <span class="cat-label">${project.categoryLabel}</span>
+                <span class="cat-label" data-cat="${escapeHtml(project.category)}">${escapeHtml(project.categoryLabel)}</span>
+                <span class="subject-badge">${escapeHtml(project.subjectBadge)}</span>
               </div>
-              <span class="project-period">${project.period}</span>
+              <span class="project-period">${escapeHtml(project.period)}</span>
             </div>
             <div class="project-body">
-              <h3 class="project-title">${project.title}</h3>
-              <p class="project-summary">${project.summary}</p>
-              ${attachBadgeHtml}
+              <h3 class="project-title">${escapeHtml(project.title)}</h3>
+              <p class="project-summary">${escapeHtml(project.summary)}</p>
             </div>
           </div>
           <div class="project-footer">
@@ -2892,440 +3032,90 @@
     });
 
     /* ========================================================================
-       2. 관리자 모드 잠금/해제 & 백업
+       2. 프로젝트 상세 모달 (공학 탐구 4단 구성 + 실물 사진 + 정적 보고서/링크)
        ======================================================================== */
-    function updateOwnerUI() {
-      ownerBannerDrawer.classList.toggle("is-open", isOwnerUnlocked);
-      ownerBannerDrawer.setAttribute("aria-hidden", String(!isOwnerUnlocked));
-      if (isOwnerUnlocked) {
-        ownerToggleBtn.className = "btn-pill btn-pill--sage btn-pill--sm";
-        ownerToggleLabel.textContent = "편집 잠그기";
-      } else {
-        ownerToggleBtn.className = "btn-pill btn-pill--subtle btn-pill--sm";
-        ownerToggleLabel.textContent = "나만 편집";
-        inlineUploadForm.classList.remove("is-open");
-      }
-      updateSummaryCounters();
-      renderProjects(activeFilter, false);
-      if (currentProjectId && projectModal.classList.contains("is-open")) {
-        renderProjectAttachments(currentProjectId);
+    function openOverlay(backdropEl) {
+      backdropEl.classList.add("is-open");
+      backdropEl.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeOverlay(backdropEl) {
+      backdropEl.classList.remove("is-open");
+      backdropEl.setAttribute("aria-hidden", "true");
+      if (!document.querySelector(".detail-backdrop.is-open")) {
+        document.body.classList.remove("modal-open");
       }
     }
 
-    function openPinPrompt(afterUnlockOpenUploader = false) {
-      openUploaderAfterPin = afterUnlockOpenUploader;
-      pinInput.value = "";
-      pinError.textContent = "";
-      openOverlay(pinModal);
-      setTimeout(() => pinInput.focus(), 120);
-    }
-
-    ownerToggleBtn.addEventListener("click", () => {
-      if (isOwnerUnlocked) {
-        isOwnerUnlocked = false;
-        updateOwnerUI();
-        showToast("편집 모드가 잠겼습니다");
-      } else {
-        openPinPrompt(false);
-      }
-    });
-
-    pinForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (pinInput.value.trim() === OWNER_PASSCODE) {
-        isOwnerUnlocked = true;
-        closeOverlay(pinModal);
-        updateOwnerUI();
-        if (openUploaderAfterPin && projectModal.classList.contains("is-open")) {
-          inlineUploadForm.classList.add("is-open");
-          setTimeout(() => {
-            inlineUploadForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          }, 80);
-        }
-        openUploaderAfterPin = false;
-        showToast("관리자 모드가 열렸습니다");
-      } else {
-        pinError.textContent = "비밀번호가 일치하지 않습니다. 다시 확인해 주세요.";
-        pinInput.select();
-      }
-    });
-
-    closePinModalBtn.addEventListener("click", () => closeOverlay(pinModal));
-    pinModal.addEventListener("click", (e) => {
-      if (e.target === pinModal) closeOverlay(pinModal);
-    });
-
-    // 백업 내보내기 / 불러오기
-    exportBackupBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(attachments, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "park_yejun_project_reports_backup.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("첨부 보고서 백업 파일이 다운로드되었습니다");
-    });
-
-    importBackupBtn.addEventListener("click", () => importBackupInput.click());
-    importBackupInput.addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const raw = await readFileAsText(file);
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error("Invalid backup");
-        attachments = parsed;
-        await saveAllAttachmentsToStorage(attachments);
-        updateOwnerUI();
-        showToast(`백업에서 ${attachments.length}개의 보고서를 불러왔습니다`);
-      } catch (err) {
-        showToast("올바른 JSON 백업 파일이 아닙니다");
-      } finally {
-        importBackupInput.value = "";
-      }
-    });
-
-    /* ========================================================================
-       3. 프로젝트 상세 모달 & 활동별 첨부 보고서 렌더링 / 업로드
-       ======================================================================== */
     function openProjectModal(projectId) {
       const project = projects.find((p) => p.id === projectId);
       if (!project) return;
 
-      currentProjectId = projectId;
       modalCategory.textContent = project.categoryLabel;
+      modalCategory.setAttribute("data-cat", project.category);
+      modalSubject.textContent = project.subjectBadge;
       modalPeriod.textContent = project.period;
       modalTitle.textContent = project.title;
+
+      if (project.image) {
+        modalImage.src = project.image;
+        modalImage.alt = `${project.title} 시각 자료`;
+        modalImageCaption.textContent = project.imageCaption || project.title;
+        modalImageCaption.style.display = project.imageCaption ? "block" : "none";
+        modalImageWrap.classList.add("has-image");
+      } else {
+        modalImage.removeAttribute("src");
+        modalImageWrap.classList.remove("has-image");
+      }
+
       modalSummary.textContent = project.summary;
-      modalBackground.textContent = project.details.background;
+      modalMotivation.textContent = project.details.motivation;
       modalExecution.textContent = project.details.execution;
-      modalInsight.textContent = project.details.insight;
+      modalTroubleshooting.textContent = project.details.troubleshooting;
+      modalNextStep.textContent = project.details.nextStep;
+
       modalTags.innerHTML = project.tags
-        .map((tag) => `<span class="tag-chip">${tag}</span>`)
+        .map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`)
         .join("");
 
-      inlineUploadForm.classList.remove("is-open");
-      resetInlineUploadForm();
-      renderProjectAttachments(projectId);
-
-      detailSheet.style.transform = "";
-      openOverlay(projectModal);
-      closeModalBtn.focus();
-    }
-
-    function renderProjectAttachments(projectId) {
-      const list = getVisibleAttachmentsForProject(projectId);
-      attachedFileList.innerHTML = "";
-
-      if (list.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "attached-empty";
-        empty.textContent = isOwnerUnlocked
-          ? "아직 이 활동에 첨부된 보고서가 없습니다. 위의 '+ 보고서 추가'를 눌러 파일을 올려 보세요."
-          : "공개된 첨부 보고서가 없습니다.";
-        attachedFileList.appendChild(empty);
-        return;
-      }
-
-      const fragment = document.createDocumentFragment();
-      list.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "attached-file-row";
-
-        const visClass = item.visibility === "private" ? "privacy-pill--private" : "privacy-pill--public";
-        const visLabel = item.visibility === "private" ? "나만 보기" : "공개";
-
-        row.innerHTML = `
-          <button type="button" class="attached-file-main" aria-label="${escapeHtml(item.title)} 미리보기">
-            <span class="file-ext-badge">${escapeHtml(item.fileExt || "FILE")}</span>
-            <span class="attached-file-info">
-              <span class="attached-file-name">${escapeHtml(item.title)}</span>
-              <span class="attached-file-meta">${escapeHtml(item.date)} · ${formatBytes(item.fileSize)}</span>
-            </span>
-          </button>
-          <span class="privacy-pill ${visClass}">${visLabel}</span>
-        `;
-
-        row.querySelector(".attached-file-main").addEventListener("click", () => openReportModal(item.id));
-        fragment.appendChild(row);
-      });
-
-      attachedFileList.appendChild(fragment);
-    }
-
-    toggleInlineUploadBtn.addEventListener("click", () => {
-      if (!isOwnerUnlocked) {
-        openPinPrompt(true);
-        return;
-      }
-      const willOpen = !inlineUploadForm.classList.contains("is-open");
-      inlineUploadForm.classList.toggle("is-open", willOpen);
-      if (willOpen) {
-        setTimeout(() => {
-          inlineUploadForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }, 60);
-      }
-    });
-
-    function resetInlineUploadForm() {
-      inlineUploadForm.reset();
-      pendingUploadFile = null;
-      selectedFilePill.classList.remove("is-visible");
-      selectedFilePill.textContent = "";
-    }
-
-    function handleSelectedFile(file) {
-      if (!file) return;
-      if (file.size > 10 * 1024 * 1024) {
-        showToast("10MB 이하의 파일만 첨부할 수 있습니다");
-        return;
-      }
-      pendingUploadFile = file;
-      selectedFilePill.textContent = `${file.name} (${formatBytes(file.size)})`;
-      selectedFilePill.classList.add("is-visible");
-      if (!reportTitleInput.value.trim()) {
-        reportTitleInput.value = file.name.replace(/\.[^/.]+$/, "");
-      }
-    }
-
-    reportFileInput.addEventListener("change", (e) => handleSelectedFile(e.target.files[0]));
-
-    uploadDropzone.addEventListener("dragover", (e) => {
-      e.preventDefault();
-      uploadDropzone.classList.add("is-dragover");
-    });
-
-    uploadDropzone.addEventListener("dragleave", () => {
-      uploadDropzone.classList.remove("is-dragover");
-    });
-
-    uploadDropzone.addEventListener("drop", (e) => {
-      e.preventDefault();
-      uploadDropzone.classList.remove("is-dragover");
-      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-        handleSelectedFile(e.dataTransfer.files[0]);
-      }
-    });
-
-    visButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        selectedVisibility = btn.dataset.vis;
-        visButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-      });
-    });
-
-    function readFileAsDataURL(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function readFileAsText(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () => reject(reader.error);
-        reader.readAsText(file, "utf-8");
-      });
-    }
-
-    inlineUploadForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!currentProjectId) return;
-      if (!pendingUploadFile) {
-        showToast("첨부할 파일을 먼저 선택해 주세요");
-        return;
-      }
-      const title = reportTitleInput.value.trim();
-      if (!title) {
-        showToast("파일 표시 제목을 입력해 주세요");
-        reportTitleInput.focus();
-        return;
-      }
-
-      const file = pendingUploadFile;
-      const extMatch = file.name.split(".");
-      const fileExt = extMatch.length > 1 ? extMatch.pop().toUpperCase() : "FILE";
-      const isTextLike = file.type.startsWith("text/") || ["TXT", "MD"].includes(fileExt);
-
-      try {
-        const dataUrl = await readFileAsDataURL(file);
-        const textContent = isTextLike ? await readFileAsText(file) : null;
-        const now = new Date();
-        const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
-
-        const newItem = {
-          id: `att-${Date.now()}`,
-          projectId: currentProjectId,
-          createdAt: Date.now(),
-          title,
-          date: dateStr,
-          visibility: selectedVisibility,
-          fileName: file.name,
-          fileExt,
-          mimeType: file.type || "application/octet-stream",
-          fileSize: file.size,
-          dataUrl,
-          textContent
-        };
-
-        attachments.unshift(newItem);
-        await saveAttachmentToStorage(newItem);
-        resetInlineUploadForm();
-        inlineUploadForm.classList.remove("is-open");
-        renderProjectAttachments(currentProjectId);
-        updateSummaryCounters();
-        renderProjects(activeFilter, false);
-        showToast("이 활동에 보고서가 첨부되었습니다");
-      } catch (err) {
-        showToast("파일을 읽는 중 문제가 발생했습니다");
-      }
-    });
-
-    /* ========================================================================
-       4. 첨부 보고서 미리보기 / 다운로드 / 공개 전환 / 삭제 모달
-       ======================================================================== */
-    function openReportModal(reportId) {
-      const item = attachments.find((a) => a.id === reportId);
-      if (!item) return;
-
-      currentReportId = reportId;
-      const parentProject = projects.find((p) => p.id === item.projectId);
-      reportModalParent.textContent = parentProject ? parentProject.title : "첨부 보고서";
-      reportModalDate.textContent = `${item.date} · ${formatBytes(item.fileSize)}`;
-      reportModalVis.className = `privacy-pill ${item.visibility === "private" ? "privacy-pill--private" : "privacy-pill--public"}`;
-      reportModalVis.textContent = item.visibility === "private" ? "나만 보기" : "공개";
-      reportModalTitle.textContent = item.title;
-
-      reportPreviewContainer.innerHTML = "";
-      if (item.textContent) {
-        const pre = document.createElement("div");
-        pre.className = "report-preview-text";
-        pre.textContent = item.textContent;
-        reportPreviewContainer.appendChild(pre);
-      } else if (item.dataUrl && item.mimeType && item.mimeType.startsWith("image/")) {
-        const img = document.createElement("img");
-        img.className = "report-preview-img";
-        img.src = item.dataUrl;
-        img.alt = item.title;
-        reportPreviewContainer.appendChild(img);
-      } else if (item.dataUrl && item.mimeType === "application/pdf") {
-        const frame = document.createElement("iframe");
-        frame.className = "report-preview-pdf";
-        frame.src = item.dataUrl;
-        frame.title = item.title;
-        reportPreviewContainer.appendChild(frame);
+      modalLinksRow.innerHTML = "";
+      if (project.resources && project.resources.length > 0) {
+        modalResourcesSection.style.display = "flex";
+        project.resources.forEach((res) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = res.type === "link"
+            ? "btn-pill btn-pill--primary btn-pill--sm"
+            : "btn-pill btn-pill--subtle btn-pill--sm";
+          btn.textContent = res.label;
+          btn.addEventListener("click", () => {
+            if (!res.url || res.url === "#") {
+              showToast("GitHub 저장소 /reports/ 폴더에 PDF를 올리고 코드 경로를 연결해 주세요");
+              return;
+            }
+            window.open(res.url, "_blank", "noopener,noreferrer");
+          });
+          modalLinksRow.appendChild(btn);
+        });
       } else {
-        const box = document.createElement("div");
-        box.className = "report-preview-fallback";
-        box.textContent = `${item.fileName} (${item.fileExt}) 파일은 브라우저 내 미리보기를 지원하지 않습니다. 아래 '파일 다운로드' 버튼으로 내려받아 열어 보실 수 있습니다.`;
-        reportPreviewContainer.appendChild(box);
+        modalResourcesSection.style.display = "none";
       }
 
-      toggleReportVisBtn.style.display = isOwnerUnlocked ? "inline-flex" : "none";
-      toggleReportVisBtn.textContent = item.visibility === "private" ? "공개로 전환" : "나만 보기로 전환";
-      deleteReportBtn.style.display = isOwnerUnlocked ? "inline-flex" : "none";
-
-      reportSheet.style.transform = "";
-      openOverlay(reportModal);
-      closeReportModalBtn.focus();
+      openOverlay(projectModal);
     }
 
-    downloadReportBtn.addEventListener("click", () => {
-      const item = attachments.find((a) => a.id === currentReportId);
-      if (!item) return;
-      let href = item.dataUrl;
-      let shouldRevoke = false;
-      if (!href && item.textContent) {
-        const blob = new Blob([item.textContent], { type: "text/plain;charset=utf-8" });
-        href = URL.createObjectURL(blob);
-        shouldRevoke = true;
-      }
-      if (!href) return;
-      const a = document.createElement("a");
-      a.href = href;
-      a.download = item.fileName || `${item.title}.txt`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      if (shouldRevoke) URL.revokeObjectURL(href);
-      showToast("파일 다운로드를 시작했습니다");
-    });
-
-    toggleReportVisBtn.addEventListener("click", async () => {
-      const item = attachments.find((a) => a.id === currentReportId);
-      if (!item) return;
-      item.visibility = item.visibility === "private" ? "public" : "private";
-      await saveAttachmentToStorage(item);
-      if (currentProjectId) renderProjectAttachments(currentProjectId);
-      updateSummaryCounters();
-      renderProjects(activeFilter, false);
-      openReportModal(item.id);
-      showToast(item.visibility === "private" ? "'나만 보기'로 변경되었습니다" : "'공개'로 변경되었습니다");
-    });
-
-    deleteReportBtn.addEventListener("click", async () => {
-      const id = currentReportId;
-      if (!id) return;
-      attachments = attachments.filter((a) => a.id !== id);
-      await deleteAttachmentFromStorage(id);
-      closeOverlay(reportModal);
-      if (currentProjectId) renderProjectAttachments(currentProjectId);
-      updateSummaryCounters();
-      renderProjects(activeFilter, false);
-      showToast("첨부 보고서가 삭제되었습니다");
-    });
-
-    closeReportModalBtn.addEventListener("click", () => closeOverlay(reportModal));
-    reportModal.addEventListener("click", (e) => {
-      if (e.target === reportModal) closeOverlay(reportModal);
-    });
-
-    /* ========================================================================
-       5. 오버레이 공통 제어 & 모바일 스와이프 닫기
-       ======================================================================== */
-    function openOverlay(el) {
-      el.classList.add("is-open");
-      el.setAttribute("aria-hidden", "false");
-      document.body.classList.add("modal-open");
-    }
-
-    function closeOverlay(el) {
-      el.classList.remove("is-open");
-      el.setAttribute("aria-hidden", "true");
-      const anyOpen = [projectModal, reportModal, pinModal].some((m) => m.classList.contains("is-open"));
-      if (!anyOpen) document.body.classList.remove("modal-open");
-    }
-
-    closeModalBtn.addEventListener("click", () => {
-      detailSheet.style.transform = "";
-      closeOverlay(projectModal);
-    });
-
+    closeModalBtn.addEventListener("click", () => closeOverlay(projectModal));
     projectModal.addEventListener("click", (e) => {
-      if (e.target === projectModal) {
-        detailSheet.style.transform = "";
-        closeOverlay(projectModal);
-      }
+      if (e.target === projectModal) closeOverlay(projectModal);
     });
-
     document.addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      if (pinModal.classList.contains("is-open")) {
-        closeOverlay(pinModal);
-      } else if (reportModal.classList.contains("is-open")) {
-        closeOverlay(reportModal);
-      } else if (projectModal.classList.contains("is-open")) {
+      if (e.key === "Escape" && projectModal.classList.contains("is-open")) {
         closeOverlay(projectModal);
       }
     });
 
+    /* 모바일 바텀 시트 스와이프 닫기 */
     function bindSwipeToDismiss(handleEl, sheetEl, backdropEl) {
       let startY = 0;
       let deltaY = 0;
@@ -3333,9 +3123,9 @@
 
       handleEl.addEventListener("touchstart", (e) => {
         if (window.innerWidth > 767) return;
-        dragging = true;
         startY = e.touches[0].clientY;
         deltaY = 0;
+        dragging = true;
         sheetEl.style.transition = "none";
       }, { passive: true });
 
@@ -3345,24 +3135,21 @@
         sheetEl.style.transform = `translateY(${deltaY}px)`;
       }, { passive: true });
 
-      handleEl.addEventListener("touchend", () => {
+      const finish = () => {
         if (!dragging) return;
         dragging = false;
         sheetEl.style.transition = "";
-        if (deltaY > 90) {
-          sheetEl.style.transform = "";
-          closeOverlay(backdropEl);
-        } else {
-          sheetEl.style.transform = "";
-        }
-      });
-    }
+        sheetEl.style.transform = "";
+        if (deltaY > 90) closeOverlay(backdropEl);
+      };
 
+      handleEl.addEventListener("touchend", finish);
+      handleEl.addEventListener("touchcancel", finish);
+    }
     bindSwipeToDismiss(sheetHandle, detailSheet, projectModal);
-    bindSwipeToDismiss(reportSheetHandle, reportSheet, reportModal);
 
     /* ========================================================================
-       6. 슬라이딩 인디케이터, 스크롤 진행 바, 스크롤 등장
+       3. 슬라이딩 인디케이터, 스크롤 진행 바, 스크롤 스파이 & 순차 등장
        ======================================================================== */
     function moveIndicator(container, indicator, targetEl) {
       if (!container || !indicator || !targetEl) return;
@@ -3375,75 +3162,51 @@
     }
 
     function syncAllIndicators() {
-      const activeNav = floatingNav.querySelector(".nav-link.is-active");
+      const activeNav = document.querySelector(".nav-link.is-active");
+      const activeFilterBtn = document.querySelector(".filter-chip.is-active");
       if (activeNav) moveIndicator(floatingNav, navIndicator, activeNav);
-      const activeFilterBtn = filterBar.querySelector(".filter-chip.is-active");
-      if (activeFilterBtn) moveIndicator(filterBar, filterIndicator, activeFilterBtn);
-    }
-
-    let navClickLockUntil = 0;
-    let currentActiveSection = "hero";
-
-    function setActiveSection(sectionId) {
-      if (!sectionId) return;
-      currentActiveSection = sectionId;
-      let activeLink = null;
-      navLinks.forEach((link) => {
-        const match = link.dataset.section === sectionId;
-        link.classList.toggle("is-active", match);
-        if (match) activeLink = link;
-      });
-      if (activeLink) moveIndicator(floatingNav, navIndicator, activeLink);
-    }
-
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        navClickLockUntil = Date.now() + 650;
-        setActiveSection(link.dataset.section);
-      });
-    });
-
-    function detectActiveSection() {
-      if (Date.now() < navClickLockUntil) return;
-      const scrollY = window.scrollY;
-      const vh = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-
-      let nextId = "hero";
-      if (scrollY <= 40) {
-        nextId = "hero";
-      } else if (scrollY + vh >= docHeight - 40) {
-        nextId = "contact";
-      } else {
-        const anchorLine = vh * 0.38;
-        sections.forEach((sec) => {
-          const rect = sec.getBoundingClientRect();
-          if (rect.top <= anchorLine) {
-            nextId = sec.id;
-          }
-        });
-      }
-
-      if (nextId !== currentActiveSection) {
-        setActiveSection(nextId);
+      if (activeFilterBtn && window.innerWidth > 767) {
+        moveIndicator(filterBar, filterIndicator, activeFilterBtn);
       }
     }
 
     function updateScrollProgress() {
-      const doc = document.documentElement;
-      const maxScroll = doc.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      scrollProgressBar.style.transform = `scaleX(${ratio})`;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      scrollProgressBar.style.transform = `scaleX(${progress})`;
     }
 
-    let scrollRafPending = false;
+    function detectActiveSection() {
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      let activeId = "hero";
+
+      if (scrollY + vh >= docHeight - 60) {
+        activeId = "contact";
+      } else {
+        const triggerLine = scrollY + vh * 0.34;
+        sections.forEach((sec) => {
+          if (sec.offsetTop <= triggerLine) {
+            activeId = sec.id;
+          }
+        });
+      }
+
+      navLinks.forEach((link) => {
+        const isActive = link.dataset.section === activeId;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) moveIndicator(floatingNav, navIndicator, link);
+      });
+    }
+
+    let scrollRaf = null;
     window.addEventListener("scroll", () => {
-      if (scrollRafPending) return;
-      scrollRafPending = true;
-      requestAnimationFrame(() => {
+      if (scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
         updateScrollProgress();
         detectActiveSection();
-        scrollRafPending = false;
+        scrollRaf = null;
       });
     }, { passive: true });
 
@@ -3456,8 +3219,6 @@
     function initRevealObserver() {
       const items = Array.from(document.querySelectorAll(".reveal-item"));
       const vh = window.innerHeight || 800;
-
-      // 처음 화면 아래에 있는 요소만 대기 상태로 전환해 빈 화면 원천 차단
       const belowFold = items.filter((el) => el.getBoundingClientRect().top > vh * 0.96);
       belowFold.forEach((el) => el.classList.add("reveal-pending"));
 
@@ -3473,143 +3234,16 @@
       }
 
       if ("IntersectionObserver" in window && belowFold.length > 0) {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.remove("reveal-pending");
-                entry.target.classList.add("is-visible");
-                obs.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.01 }
-        );
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove("reveal-pending");
+              entry.target.classList.add("is-visible");
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.01 });
         belowFold.forEach((el) => observer.observe(el));
       }
 
-      window.addEventListener("scroll", revealIfVisible, { passive: true });
-      setTimeout(revealIfVisible, 150);
-    }
-
-    function initScrollSpy() {
-      detectActiveSection();
-    }
-
-    /* ========================================================================
-       7. 이메일 복사 & 소셜 링크 & 토스트 알림
-       ======================================================================== */
-    function showToast(message) {
-      toastMessage.textContent = message;
-      softToast.classList.add("is-visible");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        softToast.classList.remove("is-visible");
-      }, 2600);
-    }
-
-    function copyTextWithFallback(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
-      }
-      return fallbackCopy(text);
-    }
-
-    function fallbackCopy(text) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-      } catch (err) {
-        // 무시
-      }
-      document.body.removeChild(textarea);
-      return Promise.resolve();
-    }
-
-    let copyLabelTimer = null;
-    copyEmailBtn.addEventListener("click", () => {
-      const email = SITE_CONFIG.email || copyEmailBtn.dataset.email || "your.email@example.com";
-      copyTextWithFallback(email).then(() => {
-        showToast(`이메일(${email})이 복사되었습니다`);
-        const labelSpan = copyEmailBtn.querySelector("span");
-        if (labelSpan) {
-          labelSpan.textContent = "복사 완료!";
-          clearTimeout(copyLabelTimer);
-          copyLabelTimer = setTimeout(() => {
-            labelSpan.textContent = "이메일 복사";
-          }, 1800);
-        }
-      });
-    });
-
-    socialLinkButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const label = btn.dataset.label || "링크";
-        const configuredUrl = label === "GitHub" ? SITE_CONFIG.githubUrl : SITE_CONFIG.socialUrl;
-        const url = (configuredUrl && configuredUrl !== "#") ? configuredUrl : btn.dataset.url;
-        if (!url || url === "#") {
-          showToast(`${label} 주소를 코드 상단 SITE_CONFIG에서 입력해 주세요`);
-          return;
-        }
-        window.open(url, "_blank", "noopener,noreferrer");
-      });
-    });
-
-    /* 타임라인 렌더링 & 클릭/터치 시 원형 점 고정 점등 + 내용 박스 이동 */
-    function renderTimeline() {
-      const listEl = document.getElementById("timelineList");
-      if (!listEl) return;
-      listEl.innerHTML = "";
-      const fragment = document.createDocumentFragment();
-
-      timelineData.forEach((entry, idx) => {
-        const li = document.createElement("li");
-        li.className = idx === 0 ? "timeline-item is-active" : "timeline-item";
-        li.innerHTML = `
-          <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="timeline-box">
-            <span class="timeline-date">${escapeHtml(entry.date)}</span>
-            <div class="timeline-content">
-              <h3 class="timeline-title">${escapeHtml(entry.title)}</h3>
-              <p class="timeline-desc">${escapeHtml(entry.desc)}</p>
-            </div>
-          </div>
-        `;
-        li.addEventListener("click", () => {
-          listEl.querySelectorAll(".timeline-item").forEach((el) => {
-            el.classList.toggle("is-active", el === li);
-          });
-        });
-        fragment.appendChild(li);
-      });
-
-      listEl.appendChild(fragment);
-    }
-
-    /* ========================================================================
-       초기화 실행
-       ======================================================================== */
-    renderSkills();
-    renderTimeline();
-    updateSummaryCounters();
-    renderProjects("All", false);
-    loadAttachmentsFromStorage();
-    initRevealObserver();
-    initScrollSpy();
-    requestAnimationFrame(() => {
-      syncAllIndicators();
-      updateScrollProgress();
-    });
-    window.addEventListener("load", syncAllIndicators);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncAllIndicators);
-    }
-  </script>
-</body>
-</html>
+      window.a
