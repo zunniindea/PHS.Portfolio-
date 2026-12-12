@@ -3246,4 +3246,132 @@
         belowFold.forEach((el) => observer.observe(el));
       }
 
-      window.a
+      window.addEventListener("scroll", revealIfVisible, { passive: true });
+      setTimeout(revealIfVisible, 150);
+    }
+
+    /* ========================================================================
+       4. 이메일 복사, 외부 링크, 토스트 알림 & 타임라인 렌더링
+       ======================================================================== */
+    function showToast(message) {
+      toastMessage.textContent = message;
+      softToast.classList.add("is-visible");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        softToast.classList.remove("is-visible");
+      }, 2600);
+    }
+
+    function copyTextWithFallback(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try { document.execCommand("copy"); } catch (err) {}
+      document.body.removeChild(textarea);
+      return Promise.resolve();
+    }
+
+    let copyLabelTimer = null;
+    copyEmailBtn.addEventListener("click", () => {
+      const email = SITE_CONFIG.email || "your.email@example.com";
+      copyTextWithFallback(email).then(() => {
+        showToast(`이메일(${email})이 복사되었습니다`);
+        const labelSpan = copyEmailBtn.querySelector("span");
+        if (labelSpan) {
+          labelSpan.textContent = "복사 완료!";
+          clearTimeout(copyLabelTimer);
+          copyLabelTimer = setTimeout(() => {
+            labelSpan.textContent = "이메일 복사";
+          }, 1800);
+        }
+      });
+    });
+
+    socialLinkButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const label = btn.dataset.label || "링크";
+        const url = SITE_CONFIG.githubUrl || btn.dataset.url;
+        if (!url || url === "#") {
+          showToast(`${label} 주소를 코드 상단 SITE_CONFIG에서 입력해 주세요`);
+          return;
+        }
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    });
+
+    function renderTimeline() {
+      const listEl = document.getElementById("timelineList");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      const fragment = document.createDocumentFragment();
+
+      timelineData.forEach((entry, idx) => {
+        const li = document.createElement("li");
+        li.className = idx === 0 ? "timeline-item is-active" : "timeline-item";
+        li.innerHTML = `
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-box">
+            <span class="timeline-date">${escapeHtml(entry.date)}</span>
+            <div class="timeline-content">
+              <h3 class="timeline-title">${escapeHtml(entry.title)}</h3>
+              <p class="timeline-desc">${escapeHtml(entry.desc)}</p>
+            </div>
+          </div>
+        `;
+        li.addEventListener("click", () => {
+          listEl.querySelectorAll(".timeline-item").forEach((el) => {
+            el.classList.toggle("is-active", el === li);
+          });
+        });
+        fragment.appendChild(li);
+      });
+
+      listEl.appendChild(fragment);
+    }
+
+    /* 내부 블록 터치/클릭 시 살짝 커졌다 작아지는 피드백 (외곽 큰 카드는 고정) */
+    function triggerSoftPop(el) {
+      if (!el) return;
+      el.classList.remove("is-tapped");
+      void el.offsetWidth;
+      el.classList.add("is-tapped");
+    }
+
+    document.addEventListener("pointerdown", (e) => {
+      const target = e.target.closest(".identity-row, .skill-pill, .timeline-box, .project-card");
+      if (target) triggerSoftPop(target);
+    }, { passive: true });
+
+    /* ========================================================================
+       초기화 실행
+       ======================================================================== */
+    renderSkillGroup(hardwareSkillsContainer, hardwareSkills);
+    renderSkillGroup(devSkillsContainer, devSkills);
+    renderRoadmap();
+    renderTimeline();
+    updateSummaryCounters();
+    renderProjects("All", false);
+    initRevealObserver();
+    detectActiveSection();
+    requestAnimationFrame(() => {
+      syncAllIndicators();
+      updateScrollProgress();
+    });
+    window.addEventListener("load", syncAllIndicators);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAllIndicators);
+    }
+  </script>
+</body>
+</html>
